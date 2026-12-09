@@ -1,353 +1,398 @@
 
+
 <!DOCTYPE html>
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>COINLY 2.0</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COINLY 2.1</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b0e11;color:#f1f3f5;font-family:Arial,sans-serif;padding-bottom:82px}
-header{height:62px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;background:#11161c;border-bottom:1px solid #242b34;position:sticky;top:0;z-index:5}
-.logo{font-size:23px;font-weight:900;letter-spacing:1px;color:#3987ff}
-.logo span{color:white}
-.demo{font-size:10px;color:#16c784;border:1px solid #16c784;padding:5px 8px;border-radius:5px}
-main{padding:16px;max-width:650px;margin:auto}
+body{margin:0;background:#0b1020;color:#eef3ff;font-family:Arial,sans-serif;padding-bottom:80px}
+header{background:#111a2e;padding:17px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #293653}
+.logo{font-size:23px;font-weight:bold}.logo span{color:#f0b90b}
+.demo{color:#f0b90b;font-size:11px;border:1px solid #80620c;padding:6px 9px;border-radius:20px}
+main{max-width:850px;margin:auto;padding:15px}
 .page{display:none}.page.active{display:block}
-h2{font-size:21px;margin:8px 0 16px}
-h3{font-size:15px;margin:0 0 12px}
-.muted{color:#89929e;font-size:12px}
-.card{background:#151b23;border:1px solid #252e39;border-radius:14px;padding:17px;margin-bottom:14px}
-.balance{background:linear-gradient(135deg,#142e52,#17243b 65%,#15202d);border:1px solid #244c7b}
-.balance .amount{font-size:32px;font-weight:800;margin:9px 0}
-.green{color:#16c784}.red{color:#ea3943}.blue{color:#438dff}
-.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:18px}
-.action{background:#24364c;border:0;border-radius:10px;padding:12px 4px;color:white;font-size:12px}
-.action b{display:block;font-size:20px;margin-bottom:6px}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.coin{display:flex;align-items:center;gap:10px}
-.coinicon{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#27384b;font-weight:bold}
-.coinname{font-weight:700;font-size:14px}.coinsymbol{font-size:11px;color:#89929e;margin-top:3px}
-.price{text-align:right;font-size:14px;font-weight:700}
-.change{font-size:11px;margin-top:4px}
-.marketrow{padding:13px 0;border-bottom:1px solid #252e39}
-.marketrow:last-child{border:0}
-button{cursor:pointer}
-.primary{width:100%;border:0;border-radius:10px;background:#347df5;color:white;font-size:14px;font-weight:700;padding:14px}
-.primary:disabled{opacity:.5}
-.secondary{border:1px solid #35404d;background:#202833;color:white;border-radius:9px;padding:11px}
-input,select{width:100%;background:#0d1218;color:white;border:1px solid #303a47;border-radius:9px;padding:13px;font-size:15px;margin:7px 0 13px;outline:none}
-label{font-size:12px;color:#9ba5b1}
-.tabs{display:flex;gap:8px;margin-bottom:14px}
-.tabs button{flex:1;padding:11px;border-radius:9px;border:1px solid #303a47;background:#171e27;color:#aeb8c4}
-.tabs button.selected{background:#244a7b;color:white;border-color:#347df5}
-.task{padding:14px 0;border-bottom:1px solid #29323d}
-.task:last-child{border:0}
-.reward{color:#16c784;font-weight:700}
-.nav{position:fixed;bottom:0;left:0;right:0;height:72px;background:#11161c;border-top:1px solid #29313b;display:flex;justify-content:space-around;z-index:10;padding-bottom:env(safe-area-inset-bottom)}
-.nav button{border:0;background:none;color:#89929e;font-size:10px;flex:1}
-.nav button span{display:block;font-size:20px;margin-bottom:5px}
-.nav button.active{color:#438dff}
-.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{background:#202833;padding:13px;border-radius:10px}
-.stat strong{display:block;font-size:19px;margin-top:7px}
-.progress{height:8px;background:#303a47;border-radius:8px;overflow:hidden;margin:10px 0}
-.progress div{height:100%;background:#3987ff;width:0}
-.notice{font-size:11px;line-height:1.5;color:#89929e}
-.empty{text-align:center;padding:25px;color:#89929e;font-size:13px}
-#toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#26384d;padding:12px 18px;border-radius:10px;display:none;z-index:20;font-size:13px;white-space:nowrap}
+h2{font-size:22px}h3{font-size:16px}
+.card{background:#141e33;border:1px solid #293653;border-radius:15px;padding:15px;margin:12px 0}
+.muted{color:#91a0bd;font-size:12px}
+.big{font-size:29px;font-weight:bold;margin:10px 0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:#1c2943;padding:13px;border-radius:12px}
+.stat b{display:block;font-size:19px;margin-top:6px}
+button{background:#5578ff;color:white;border:0;border-radius:10px;padding:12px 14px;font-weight:bold;cursor:pointer;margin:3px}
+button.secondary{background:#293653}
+button.green{background:#087e58}
+button.red{background:#9a303b}
+button.gold{background:#80620c}
+button:disabled{opacity:.4}
+input,select{width:100%;background:#0b1528;color:white;border:1px solid #34435f;padding:12px;border-radius:9px;margin:7px 0 12px}
+label{font-size:12px;color:#91a0bd}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#111a2e;border-top:1px solid #293653;display:flex;justify-content:space-around;padding:8px 0}
+.nav button{background:none;color:#91a0bd;font-size:11px;flex:1;padding:7px 2px}
+.nav button.active{color:#f0b90b}
+.coin,.history{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #293653}
+.price{font-size:20px;font-weight:bold;color:#16c784}
+.pill{font-size:10px;background:#293653;padding:5px 8px;border-radius:20px}
+.listing{background:#111a2e;border:1px solid #293653;border-radius:13px;padding:13px;margin:10px 0}
+.notice{background:#30291a;color:#f5d98c;padding:11px;border-radius:10px;font-size:12px;margin:10px 0}
+.progress{height:8px;background:#293653;border-radius:20px;overflow:hidden;margin:8px 0}
+.progress span{display:block;height:100%;background:#16c784}
+.chat{background:#0b1528;border-radius:10px;padding:10px;margin:12px 0;min-height:80px}
+.msg{background:#293653;padding:9px;border-radius:10px;margin:7px 0;font-size:13px}
+.hidden{display:none}
+@media(min-width:650px){.grid.three{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
 <header>
  <div class="logo">COIN<span>LY</span></div>
- <div class="demo">● DEMO GAME</div>
+ <div class="demo">DEMO GAME · 2.1</div>
 </header>
-
 <main>
-<section class="page active" id="home">
+
+<section id="home" class="page active">
  <h2>Головна</h2>
- <div class="card balance">
-  <div class="muted">ЗАГАЛЬНИЙ БАЛАНС</div>
-  <div class="amount"><span id="homeBalance">0.00</span> <small style="font-size:15px">USDT</small></div>
-  <div class="muted">Ігровий баланс COINLY</div>
-  <div class="actions">
-   <button class="action" onclick="go('earn')"><b>＋</b>Заробити</button>
-   <button class="action" onclick="go('trade')"><b>⇄</b>Торгівля</button>
-   <button class="action" onclick="go('assets')"><b>▣</b>Активи</button>
-  </div>
- </div>
  <div class="card">
-  <div class="row"><h3>Мій прогрес</h3><span class="blue" id="homeLevel">Рівень 1</span></div>
-  <div class="row muted"><span>Досвід</span><span id="xpText">0 / 100 XP</span></div>
-  <div class="progress"><div id="xpBar"></div></div>
-  <div class="muted">Виконуй завдання та торгуй, щоб отримувати досвід.</div>
+  <div class="muted">Загальний баланс</div>
+  <div class="big" id="homeBalance">500.00 USDT</div>
+  <span class="pill">Ігровий рахунок</span>
  </div>
- <div class="card">
-  <div class="row"><h3>Ринковий огляд</h3><button class="secondary" onclick="go('markets')">Усі ринки →</button></div>
-  <div id="homeMarkets"></div>
+ <div class="grid three">
+  <div class="stat"><span class="muted">USDT</span><b id="homeUsdt">500</b></div>
+  <div class="stat"><span class="muted">UAH</span><b id="homeUah">5000 ₴</b></div>
+  <div class="stat"><span class="muted">Рівень</span><b id="level">1</b></div>
  </div>
+ <div class="card"><h3>Ринки</h3><div id="homeMarkets"></div></div>
  <div class="card">
-  <h3>Останні операції</h3>
-  <div id="homeHistory" class="empty">Операцій поки немає</div>
+  <h3>Швидкий доступ</h3>
+  <button onclick="showPage('p2p')">P2P-маркет</button>
+  <button class="secondary" onclick="showPage('card')">Моя картка</button>
+  <button class="secondary" onclick="showPage('earn')">Заробіток</button>
  </div>
 </section>
 
-<section class="page" id="markets">
+<section id="markets" class="page">
  <h2>Ринки</h2>
- <div class="card">
-  <div class="row"><h3>Популярні монети</h3><span class="muted">DEMO PRICES</span></div>
-  <div id="marketList"></div>
- </div>
- <p class="notice">Ціни демонстраційні та можуть бути умовними. Це не котирування для реальної торгівлі.</p>
+ <div class="card"><div id="marketsList"></div></div>
 </section>
 
-<section class="page" id="trade">
+<section id="trade" class="page">
  <h2>Торгівля</h2>
+ <div class="notice">Усі ціни та операції навчальні. Це не реальна біржа.</div>
  <div class="card">
-  <div class="row"><h3>COINLY Trade</h3><span class="demo">SIMULATOR</span></div>
-  <label>Вибери монету</label>
+  <label>Монета</label>
   <select id="tradeCoin" onchange="updateTradePrice()">
-   <option value="BTC">Bitcoin (BTC)</option>
-   <option value="ETH">Ethereum (ETH)</option>
-   <option value="SOL">Solana (SOL)</option>
-   <option value="BNB">BNB</option>
-   <option value="XRP">XRP</option>
-   <option value="DOGE">Dogecoin (DOGE)</option>
+   <option>BTC</option><option>ETH</option><option>SOL</option>
+   <option>BNB</option><option>XRP</option><option>DOGE</option>
   </select>
-  <div class="row"><span class="muted">Поточна ціна</span><strong id="tradePrice">$95,000.00</strong></div>
-  <div class="row" style="margin-top:8px"><span class="muted">Доступно USDT</span><strong id="tradeAvailable">0.00</strong></div>
-  <label style="display:block;margin-top:18px">Сума в USDT</label>
-  <input id="tradeAmount" type="number" min="0" step="0.01" placeholder="Наприклад, 25">
-  <div class="row" style="margin-bottom:14px"><span class="muted">Приблизна кількість</span><strong id="tradeQuantity">0</strong></div>
-  <div class="tabs">
-   <button id="buyTab" class="selected" onclick="setTradeSide('buy')">Купити</button>
-   <button id="sellTab" onclick="setTradeSide('sell')">Продати</button>
+  <div class="row"><span class="muted">Ціна</span><b id="tradePrice">95000 USDT</b></div>
+  <label>Кількість</label>
+  <input id="tradeAmount" type="number" placeholder="0.01">
+  <button class="green" onclick="trade('buy')">Купити</button>
+  <button class="red" onclick="trade('sell')">Продати</button>
+ </div>
+ <div class="card"><h3>Мої активи</h3><div id="holdings"></div></div>
+ <div class="card"><h3>Історія торгівлі</h3><div id="tradeHistory"></div></div>
+</section>
+
+<section id="p2p" class="page">
+ <h2>P2P-маркет</h2>
+ <div class="notice">Боти та всі платежі — лише ігрова симуляція. Не використовуй справжні картки чи гроші.</div>
+ <div class="card">
+  <div class="muted">Поточний ігровий курс USDT</div>
+  <div class="big" id="rate">42.00 ₴</div>
+  <div class="row"><span class="muted">Купівля</span><b id="buyRate">42.00 ₴</b></div>
+  <div class="row"><span class="muted">Продаж</span><b id="sellRate">41.50 ₴</b></div>
+  <small class="muted">Курс змінюється кожні 20 секунд у межах 41–43 ₴.</small>
+ </div>
+ <div class="row">
+  <button id="buyTab" onclick="setMode('buy')">Купити USDT</button>
+  <button class="secondary" id="sellTab" onclick="setMode('sell')">Продати USDT</button>
+ </div>
+ <div id="p2pListings"></div>
+ <div class="card">
+  <h3>Мої угоди</h3>
+  <div id="myOrders" class="muted">Угод поки немає.</div>
+ </div>
+ <div class="card">
+  <h3>Стати мерчантом</h3>
+  <div class="row"><span>Завершені угоди</span><b id="orderCount">0 / 100</b></div>
+  <div class="progress"><span id="orderBar"></span></div>
+  <div class="row"><span>Успішність</span><b id="successRate">100%</b></div>
+  <div class="progress"><span id="successBar"></span></div>
+  <div class="row"><span>Баланс</span><b id="merchantBalance">500 / 1000 USDT</b></div>
+  <div class="progress"><span id="balanceBar"></span></div>
+  <button class="gold" id="merchantButton" onclick="becomeMerchant()">Отримати статус мерчанта</button>
+  <p class="muted">Потрібно одночасно виконати всі умови: близько 100 угод, успішність не менше 90% і баланс від 1000 USDT.</p>
+ </div>
+ <div class="card">
+  <h3>Мої оголошення</h3>
+  <div id="merchantInfo" class="muted">Ти ще не мерчант.</div>
+  <div id="adForm" class="hidden">
+   <label>Тип оголошення</label>
+   <select id="adType"><option value="sell">Продаю USDT</option><option value="buy">Купую USDT</option></select>
+   <label>Мій курс</label><input id="adPrice" type="number" value="42" step=".01">
+   <label>Кількість USDT</label><input id="adAmount" type="number" value="100">
+   <label>Мінімальна сума UAH</label><input id="adMin" type="number" value="500">
+   <label>Максимальна сума UAH</label><input id="adMax" type="number" value="5000">
+   <button onclick="createAd()">Опублікувати</button>
   </div>
-  <button class="primary" id="tradeButton" onclick="executeTrade()">Купити BTC</button>
-  <p class="notice" style="margin-bottom:0;margin-top:12px">Усі угоди відбуваються лише з ігровими активами. Реальних грошей тут немає.</p>
+  <div id="myAds"></div>
  </div>
 </section>
 
-<section class="page" id="earn">
+<section id="card" class="page">
+ <h2>Моя віртуальна картка</h2>
+ <div class="notice">Це ігрова картка. Вона не є банківською карткою та не підтримує реальні перекази.</div>
+ <div class="card" style="background:linear-gradient(130deg,#294b88,#111a2e);padding:22px">
+  <div class="row"><b>COINLY CARD</b><span class="pill">VIRTUAL DEMO</span></div>
+  <div class="big" style="letter-spacing:3px;margin:28px 0">•••• •••• •••• 4821</div>
+  <div class="row"><div><small>ВЛАСНИК</small><br><b>COINLY PLAYER</b></div><div><small>БАЛАНС</small><br><b id="cardBalance">5000 UAH</b></div></div>
+ </div>
+ <div class="card">
+  <h3>Операції</h3>
+  <label>Сума UAH</label><input id="cardAmount" type="number" placeholder="1000">
+  <button class="green" onclick="cardReceive()">Отримати</button>
+  <button class="secondary" onclick="cardSend()">Надіслати</button>
+  <p class="muted">Змінюється тільки ігровий баланс.</p>
+ </div>
+ <div class="card"><h3>Історія картки</h3><div id="cardHistory"></div></div>
+</section>
+
+<section id="earn" class="page">
  <h2>Заробіток</h2>
- <div class="card balance">
-  <div class="muted">ТВІЙ ІГРОВИЙ БАЛАНС</div>
-  <div class="amount"><span id="earnBalance">0.00</span> USDT</div>
-  <div class="muted">Виконуй завдання та збирай нагороди</div>
+ <div class="card">
+  <h3>Щоденний бонус</h3>
+  <p class="muted">Отримуй +10 ігрових USDT раз на день.</p>
+  <button id="dailyButton" onclick="dailyBonus()">Отримати +10 USDT</button>
  </div>
  <div class="card">
-  <h3>Завдання дня</h3>
-  <div class="task">
-   <div class="row"><strong>🎬 Перегляд реклами</strong><span class="reward">+100 USDT</span></div>
-   <p class="muted">Ігрова імітація перегляду. До 3 нагород на день.</p>
-   <div class="row"><span class="muted" id="adCount">0 / 3 сьогодні</span><button class="secondary" id="adButton" onclick="watchAd()">Почати</button></div>
-   <div class="progress"><div id="adProgress"></div></div>
-   <div class="muted" id="adStatus"></div>
-  </div>
-  <div class="task">
-   <div class="row"><strong>🎁 Щоденний бонус</strong><span class="reward">+10 USDT</span></div>
-   <p class="muted">Заходь у COINLY щодня.</p>
-   <button class="secondary" id="dailyButton" onclick="dailyBonus()">Забрати бонус</button>
-  </div>
-  <div class="task">
-   <div class="row"><strong>📈 Перша угода</strong><span class="reward">+25 USDT</span></div>
-   <p class="muted">Здійсни першу купівлю в торговому симуляторі.</p>
-   <button class="secondary" id="tradeMission" onclick="go('trade')">Перейти до торгівлі</button>
-  </div>
- </div>
- <p class="notice">Нагороди — умовні ігрові USDT. Реклама тут не показується: кнопка лише імітує перегляд для гри. Винагороди не мають реальної грошової вартості та не виводяться.</p>
-</section>
-
-<section class="page" id="assets">
- <h2>Мої активи</h2>
- <div class="card balance">
-  <div class="muted">ЗАГАЛЬНА ВАРТІСТЬ</div>
-  <div class="amount" id="assetTotal">0.00 USDT</div>
-  <div class="muted">Ігровий портфель</div>
- </div>
- <div class="card">
-  <h3>Мій портфель</h3>
-  <div id="assetList" class="empty">Поки немає активів. Зароби USDT та спробуй торгівлю!</div>
- </div>
- <div class="card">
-  <h3>Історія операцій</h3>
-  <div id="fullHistory" class="empty">Історія порожня</div>
+  <h3>Демо-нагорода</h3>
+  <p class="muted">Імітація перегляду реклами. Це не справжня реклама.</p>
+  <button id="adButton" onclick="watchDemo()">Переглянути · +100 USDT</button>
+  <div id="adStatus" class="muted"></div>
  </div>
 </section>
 
-<section class="page" id="profile">
+<section id="assets" class="page">
+ <h2>Активи</h2>
+ <div class="card"><div class="big" id="assetsTotal">500 USDT</div><div id="assetsList"></div></div>
+</section>
+
+<section id="profile" class="page">
  <h2>Профіль</h2>
  <div class="card">
-  <div class="row">
-   <div class="coinicon" style="width:52px;height:52px;font-size:23px">👤</div>
-   <div style="flex:1"><strong id="playerName">COINLY Player</strong><div class="muted" id="playerLevel">Рівень 1 • Новачок</div></div>
-   <span class="blue">✦</span>
-  </div>
-  <label style="display:block;margin-top:18px">Твоє ім'я</label>
-  <input id="nameInput" maxlength="22" placeholder="Введи ім'я">
-  <button class="secondary" onclick="saveName()">Зберегти ім'я</button>
+  <div class="row"><b id="profileName">COINLY Player</b><span class="pill" id="profileStatus">USER</span></div>
+  <label>Ім'я гравця</label><input id="nameInput" placeholder="Ім'я">
+  <button onclick="saveName()">Зберегти</button>
+  <hr>
+  <div class="row"><span>P2P-угоди</span><b id="profileOrders">0</b></div>
+  <div class="row"><span>XP</span><b id="profileXP">0</b></div>
+  <hr>
+  <button class="red" onclick="resetGame()">Скинути прогрес</button>
  </div>
- <div class="statgrid">
-  <div class="stat"><span class="muted">Угоди</span><strong id="statTrades">0</strong></div>
-  <div class="stat"><span class="muted">Зароблено</span><strong id="statEarned">0 USDT</strong></div>
-  <div class="stat"><span class="muted">Досвід</span><strong id="statXP">0 XP</strong></div>
-  <div class="stat"><span class="muted">Монети</span><strong id="statCoins">0</strong></div>
- </div>
- <div class="card" style="margin-top:14px">
-  <h3>Досягнення</h3>
-  <div class="row task"><span>🌱 Перший крок</span><span class="muted" id="achFirst">Не виконано</span></div>
-  <div class="row task"><span>💰 Перші 100 USDT</span><span class="muted" id="ach100">Не виконано</span></div>
-  <div class="row task"><span>📊 Перша угода</span><span class="muted" id="achTrade">Не виконано</span></div>
- </div>
- <button class="secondary" style="width:100%" onclick="resetGame()">Скинути ігровий прогрес</button>
- <p class="notice" style="margin-top:15px">COINLY 2.0 • Crypto Exchange Game • DEMO MODE</p>
 </section>
 </main>
 
 <nav class="nav">
- <button class="active" data-page="home" onclick="go('home')"><span>⌂</span>Головна</button>
- <button data-page="markets" onclick="go('markets')"><span>◈</span>Ринки</button>
- <button data-page="trade" onclick="go('trade')"><span>⇄</span>Торгівля</button>
- <button data-page="earn" onclick="go('earn')"><span>＋</span>Заробіток</button>
- <button data-page="assets" onclick="go('assets')"><span>▣</span>Активи</button>
- <button data-page="profile" onclick="go('profile')"><span>☻</span>Профіль</button>
+ <button class="active" data-page="home" onclick="showPage('home')">⌂<br>Головна</button>
+ <button data-page="markets" onclick="showPage('markets')">◈<br>Ринки</button>
+ <button data-page="trade" onclick="showPage('trade')">⇄<br>Торгівля</button>
+ <button data-page="p2p" onclick="showPage('p2p')">⇆<br>P2P</button>
+ <button data-page="assets" onclick="showPage('assets')">▣<br>Активи</button>
+ <button data-page="profile" onclick="showPage('profile')">●<br>Профіль</button>
 </nav>
-<div id="toast"></div>
 
 <script>
-const prices={BTC:95000,ETH:3500,SOL:180,BNB:620,XRP:2.2,DOGE:0.32};
-const names={BTC:"Bitcoin",ETH:"Ethereum",SOL:"Solana",BNB:"BNB",XRP:"XRP",DOGE:"Dogecoin"};
-const changes={BTC:"+2.4%",ETH:"+1.8%",SOL:"-0.7%",BNB:"+0.9%",XRP:"+3.1%",DOGE:"-1.2%"};
-const defaults={balance:0,holdings:{},history:[],earned:0,xp:0,trades:0,adDay:"",adCount:0,dailyDay:"",firstTradeReward:false,name:"COINLY Player"};
-let data;
-try{data={...defaults,...JSON.parse(localStorage.getItem("coinly20")||"{}")};}catch(e){data={...defaults};}
-let side="buy",adTimer=null;
-function save(){localStorage.setItem("coinly20",JSON.stringify(data));}
-function money(n){return Number(n||0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
-function toast(msg){let t=document.getElementById("toast");t.textContent=msg;t.style.display="block";setTimeout(()=>t.style.display="none",2300);}
-function today(){return new Date().toISOString().slice(0,10);}
-function go(page){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.getElementById(page).classList.add("active");
- document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+const defaults={
+ usdt:500,uah:5000,holdings:{},history:[],cardHistory:[],
+ orders:[],ads:[],merchant:false,total:0,success:100,
+ xp:0,name:'COINLY Player',lastDaily:'',adCount:0,
+ rate:42,rateTime:Date.now(),mode:'buy'
+};
+let s;
+try{s={...defaults,...JSON.parse(localStorage.getItem('coinly21')||'{}')}}
+catch(e){s={...defaults}}
+s.holdings=s.holdings||{};s.history=s.history||[];
+s.cardHistory=s.cardHistory||[];s.orders=s.orders||[];s.ads=s.ads||[];
+
+const prices={BTC:95000,ETH:3500,SOL:180,BNB:620,XRP:2.2,DOGE:.32};
+const changes={BTC:1.2,ETH:.8,SOL:-1.1,BNB:.4,XRP:2.1,DOGE:-.7};
+const bots=['CryptoMax','FastTrader','CoinMaster','USDT_Hunter','P2P_Pro','BlueWhale','TraderUA','QuickCoin','MarketFox','AlphaP2P'];
+const money=n=>(Number(n)||0).toLocaleString('uk-UA',{minimumFractionDigits:2,maximumFractionDigits:2});
+function save(){localStorage.setItem('coinly21',JSON.stringify(s))}
+function xp(n){s.xp+=n;save()}
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
  render();
- window.scrollTo(0,0);
 }
-function level(){return Math.floor(data.xp/100)+1;}
-function addXP(n){data.xp+=n;}
 function renderMarkets(){
- let html=Object.keys(prices).map(c=>`<div class="row marketrow"><div class="coin"><div class="coinicon">${c==="BTC"?"₿":c==="ETH"?"◆":c==="SOL"?"◎":c==="BNB"?"◉":c==="XRP"?"✕":"Ð"}</div><div><div class="coinname">${names[c]}</div><div class="coinsymbol">${c}</div></div></div><div class="price">$${prices[c].toLocaleString()}<div class="change ${changes[c][0]==="+"?"green":"red"}">${changes[c]}</div></div></div>`).join("");
- document.getElementById("marketList").innerHTML=html;
- document.getElementById("homeMarkets").innerHTML=Object.keys(prices).slice(0,4).map(c=>`<div class="row marketrow"><div class="coin"><div class="coinicon">${c==="BTC"?"₿":c==="ETH"?"◆":c==="SOL"?"◎":"◉"}</div><div><div class="coinname">${names[c]}</div><div class="coinsymbol">${c}</div></div></div><div class="price">$${prices[c].toLocaleString()}<div class="change ${changes[c][0]==="+"?"green":"red"}">${changes[c]}</div></div></div>`).join("");
-}
-function renderHistory(target){
- let h=data.history.slice(0,8);
- document.getElementById(target).innerHTML=h.length?h.map(x=>`<div class="row marketrow"><div><strong>${x.label}</strong><div class="muted">${x.date}</div></div><div class="price ${x.amount>=0?"green":"red"}">${x.amount>=0?"+":""}${money(x.amount)} USDT</div></div>`).join(""):'<div class="empty">Операцій поки немає</div>';
-}
-function renderAssets(){
- let keys=Object.keys(data.holdings).filter(k=>data.holdings[k]>0.00000001);
- let total=data.balance;
- keys.forEach(k=>total+=data.holdings[k]*prices[k]);
- document.getElementById("assetTotal").textContent=money(total)+" USDT";
- document.getElementById("assetList").innerHTML=keys.length?keys.map(k=>`<div class="row marketrow"><div class="coin"><div class="coinicon">${k==="BTC"?"₿":"◆"}</div><div><div class="coinname">${names[k]}</div><div class="coinsymbol">${money(data.holdings[k])} ${k}</div></div></div><div class="price">${money(data.holdings[k]*prices[k])} USDT</div></div>`).join(""):'<div class="empty">Поки немає активів. Зароби USDT та спробуй торгівлю!</div>';
-}
-function render(){
- document.getElementById("homeBalance").textContent=money(data.balance);
- document.getElementById("earnBalance").textContent=money(data.balance);
- document.getElementById("tradeAvailable").textContent=money(data.balance);
- document.getElementById("homeLevel").textContent="Рівень "+level();
- document.getElementById("playerLevel").textContent="Рівень "+level()+" • "+(level()>=5?"Профі":level()>=3?"Трейдер":"Новачок");
- document.getElementById("xpText").textContent=(data.xp%100)+" / 100 XP";
- document.getElementById("xpBar").style.width=(data.xp%100)+"%";
- document.getElementById("playerName").textContent=data.name;
- document.getElementById("nameInput").value=data.name;
- document.getElementById("statTrades").textContent=data.trades;
- document.getElementById("statEarned").textContent=money(data.earned)+" USDT";
- document.getElementById("statXP").textContent=data.xp+" XP";
- document.getElementById("statCoins").textContent=Object.keys(data.holdings).filter(k=>data.holdings[k]>0).length;
- document.getElementById("achFirst").textContent=data.earned>0?"Виконано":"Не виконано";
- document.getElementById("ach100").textContent=data.earned>=100?"Виконано":"Не виконано";
- document.getElementById("achTrade").textContent=data.trades>0?"Виконано":"Не виконано";
- let day=today();
- if(data.adDay!==day){data.adDay=day;data.adCount=0;}
- document.getElementById("adCount").textContent=data.adCount+" / 3 сьогодні";
- document.getElementById("adButton").disabled=data.adCount>=3;
- document.getElementById("adButton").textContent=data.adCount>=3?"Ліміт вичерпано":"Почати";
- document.getElementById("adProgress").style.width=(data.adCount/3*100)+"%";
- document.getElementById("dailyButton").disabled=data.dailyDay===day;
- document.getElementById("dailyButton").textContent=data.dailyDay===day?"Вже отримано":"Забрати бонус";
- document.getElementById("tradeMission").textContent=data.firstTradeReward?"Виконано ✓":"Перейти до торгівлі";
- renderMarkets();renderAssets();renderHistory("fullHistory");renderHistory("homeHistory");updateTradePrice();save();
+ let html=Object.keys(prices).map(k=>`<div class="coin"><b>${k}</b><div style="text-align:right"><b>${prices[k].toLocaleString('en-US')} USDT</b><div class="${changes[k]>=0?'green':'red'}">${changes[k]}%</div></div></div>`).join('');
+ document.getElementById('marketsList').innerHTML=html;
+ document.getElementById('homeMarkets').innerHTML=html;
 }
 function updateTradePrice(){
- let c=document.getElementById("tradeCoin").value;
- document.getElementById("tradePrice").textContent="$"+prices[c].toLocaleString();
- let amount=Number(document.getElementById("tradeAmount").value)||0;
- document.getElementById("tradeQuantity").textContent=amount>0?(amount/prices[c]).toFixed(8)+" "+c:"0";
- document.getElementById("tradeButton").textContent=(side==="buy"?"Купити ":"Продати ")+c;
- document.getElementById("buyTab").classList.toggle("selected",side==="buy");
- document.getElementById("sellTab").classList.toggle("selected",side==="sell");
+ let c=document.getElementById('tradeCoin').value;
+ document.getElementById('tradePrice').textContent=prices[c].toLocaleString('en-US')+' USDT';
 }
-document.getElementById("tradeAmount").addEventListener("input",updateTradePrice);
-function setTradeSide(s){side=s;updateTradePrice();}
-function record(label,amount){
- data.history.unshift({label,amount,date:new Date().toLocaleString("uk-UA")});
-}
-function executeTrade(){
- let c=document.getElementById("tradeCoin").value;
- let amount=Number(document.getElementById("tradeAmount").value);
- if(!amount||amount<=0){toast("Введи суму для угоди");return;}
- if(side==="buy"){
-  if(amount>data.balance){toast("Недостатньо USDT. Спочатку зароби!");return;}
-  data.balance-=amount;
-  data.holdings[c]=(data.holdings[c]||0)+amount/prices[c];
-  record("Купівля "+c,-amount);
+function trade(type){
+ let c=document.getElementById('tradeCoin').value;
+ let a=Number(document.getElementById('tradeAmount').value);
+ let total=a*prices[c];
+ if(!a||a<=0)return alert('Введи кількість.');
+ s.holdings[c]=s.holdings[c]||0;
+ if(type==='buy'){
+  if(total>s.usdt)return alert('Недостатньо USDT.');
+  s.usdt-=total;s.holdings[c]+=a;
  }else{
-  let qty=amount/prices[c];
-  if((data.holdings[c]||0)<qty){toast("Недостатньо "+c+" для продажу");return;}
-  data.holdings[c]-=qty;
-  data.balance+=amount;
-  record("Продаж "+c,amount);
+  if(a>s.holdings[c])return alert('Недостатньо монет.');
+  s.holdings[c]-=a;s.usdt+=total;
  }
- data.trades++;addXP(15);
- if(!data.firstTradeReward){data.firstTradeReward=true;data.balance+=25;data.earned+=25;record("Нагорода за першу угоду",25);toast("Угода виконана! +25 USDT бонусу");}
- else toast("Угода виконана!");
- document.getElementById("tradeAmount").value="";
- render();
+ s.history.push({type:type==='buy'?'Купівля':'Продаж',coin:c,amount:a,total});
+ xp(5);render();
 }
-function reward(amount,label){
- data.balance+=amount;data.earned+=amount;addXP(10);record(label,amount);save();render();
+function updateRate(){
+ if(Date.now()-s.rateTime>20000){
+  s.rate=Math.max(41,Math.min(43,+(s.rate+(Math.random()-.5)*.3).toFixed(2)));
+  s.rateTime=Date.now();save();
+ }
+}
+function setMode(m){s.mode=m;renderP2P()}
+function renderP2P(){
+ updateRate();
+ document.getElementById('rate').textContent=money(s.rate)+' ₴';
+ document.getElementById('buyRate').textContent=money(s.rate)+' ₴';
+ document.getElementById('sellRate').textContent=money(s.rate-.5)+' ₴';
+ document.getElementById('buyTab').className=s.mode==='buy'?'':'secondary';
+ document.getElementById('sellTab').className=s.mode==='sell'?'':'secondary';
+ let list=[];
+ for(let i=0;i<bots.length;i++){
+  let p=s.rate+(Math.random()-.5)*.55;
+  list.push({name:bots[i],price:+(s.mode==='buy'?p-.1:p+.1).toFixed(2),amount:100+Math.floor(Math.random()*900),min:500+Math.floor(Math.random()*1000),rating:90+Math.floor(Math.random()*10),orders:100+Math.floor(Math.random()*1500)});
+ }
+ s.ads.forEach(a=>{if(a.type===s.mode)list.push({...a,name:s.name+' ★ MERCHANT',mine:true,rating:s.success,orders:s.total})});
+ list.sort((a,b)=>s.mode==='buy'?a.price-b.price:b.price-a.price);
+ document.getElementById('p2pListings').innerHTML=list.map(a=>`
+ <div class="listing">
+  <div class="row"><b>${a.name}</b><span class="pill">${a.mine?'MERCHANT':'BOT'}</span></div>
+  <div class="row" style="margin:12px 0">
+   <div><div class="price">${money(a.price)} ₴</div><small>за 1 USDT</small></div>
+   <div style="text-align:right"><b>${money(a.amount)} USDT</b><br><small>${a.orders} угод · від ${money(a.min)} ₴</small></div>
+  </div>
+  <div class="row"><small>Успішність ${a.rating}%</small><button onclick="openOrder('${a.name}',${a.price},${a.amount})">${s.mode==='buy'?'Купити':'Продати'}</button></div>
+ </div>`).join('');
+ document.getElementById('myOrders').innerHTML=s.orders.length?s.orders.slice(-8).reverse().map(o=>`<div class="history"><span>${o.side} · ${o.bot}<br><small>${o.status}</small></span><b>${money(o.uah)} ₴</b></div>`).join(''):'Угод поки немає.';
+ document.getElementById('orderCount').textContent=s.total+' / 100';
+ document.getElementById('orderBar').style.width=Math.min(100,s.total)+'%';
+ document.getElementById('successRate').textContent=s.success+'%';
+ document.getElementById('successBar').style.width=Math.min(100,s.success)+'%';
+ document.getElementById('merchantBalance').textContent=money(s.usdt)+' / 1000 USDT';
+ document.getElementById('balanceBar').style.width=Math.min(100,s.usdt/10)+'%';
+ document.getElementById('merchantButton').disabled=s.merchant||s.total<100||s.success<90||s.usdt<1000;
+ document.getElementById('merchantInfo').textContent=s.merchant?'MERCHANT активний! Створюй власні оголошення.':'Ти ще не мерчант.';
+ document.getElementById('adForm').classList.toggle('hidden',!s.merchant);
+ document.getElementById('myAds').innerHTML=s.ads.map(a=>`<div class="history">${a.type==='sell'?'Продаю':'Купую'} · ${a.price} ₴ · ${a.amount} USDT</div>`).join('');
+}
+function openOrder(bot,price,available){
+ let amount=Number(prompt('Сума ігрової угоди в UAH:','1000'));
+ if(!amount||amount<50)return;
+ let crypto=+(amount/price).toFixed(2);
+ if(crypto>available)return alert('Недостатньо USDT в оголошенні.');
+ if(s.mode==='buy'&&s.uah<amount)return alert('Недостатньо UAH на віртуальній картці.');
+ if(s.mode==='sell'&&s.usdt<crypto)return alert('Недостатньо USDT.');
+ let o={bot,price,uah:amount,usdt:crypto,side:s.mode==='buy'?'Купівля':'Продаж',status:'Очікує оплати'};
+ if(s.mode==='buy')s.uah-=amount;else s.usdt-=crypto;
+ s.orders.push(o);save();
+ let box=document.createElement('div');box.className='card';
+ box.innerHTML=`<h3>Ордер · ${bot}</h3>
+ <div class="notice">Час на виконання — 15 хвилин. Це лише ігрова угода.</div>
+ <div class="row"><span>Сума</span><b>${money(amount)} UAH</b></div>
+ <div class="row"><span>USDT</span><b>${crypto}</b></div>
+ <div class="chat"><div class="msg">${bot}: Привіт! Готовий до угоди.</div><div class="msg">Система: Підтверди лише віртуальну оплату. Не вводь дані реальної картки.</div></div>
+ <button class="green" id="confirm">Імітувати оплату та завершити</button>
+ <button class="secondary" id="cancel">Скасувати</button>`;
+ document.getElementById('p2p').insertBefore(box,document.getElementById('p2pListings'));
+ let done=false;
+ box.querySelector('#confirm').onclick=()=>{
+  if(done)return;done=true;
+  if(s.mode==='buy'){s.usdt+=crypto}else{s.uah+=amount}
+  o.status='Завершено';s.total++;s.success=100;xp(10);save();box.remove();render();alert('Ігрову угоду завершено!');
+ };
+ box.querySelector('#cancel').onclick=()=>{
+  if(done)return;done=true;
+  if(s.mode==='buy')s.uah+=amount;else s.usdt+=crypto;
+  o.status='Скасовано';save();box.remove();render();
+ };
+}
+function becomeMerchant(){
+ if(s.total>=100&&s.success>=90&&s.usdt>=1000){
+  s.merchant=true;save();render();alert('Вітаємо! Ти став COINLY MERCHANT!');
+ }
+}
+function createAd(){
+ let a={type:document.getElementById('adType').value,price:Number(document.getElementById('adPrice').value),amount:Number(document.getElementById('adAmount').value),min:Number(document.getElementById('adMin').value),max:Number(document.getElementById('adMax').value),orders:s.total};
+ if(a.price<41||a.price>43||a.amount<=0||a.min<=0||a.max<a.min)return alert('Перевір значення.');
+ s.ads.push(a);save();render();alert('Оголошення опубліковано!');
+}
+function cardReceive(){
+ let n=Number(document.getElementById('cardAmount').value);
+ if(n<=0)return alert('Введи суму.');
+ s.uah+=n;s.cardHistory.push({type:'Ігрове зарахування',amount:n});xp(2);render();
+}
+function cardSend(){
+ let n=Number(document.getElementById('cardAmount').value);
+ if(n<=0||n>s.uah)return alert('Недостатньо UAH.');
+ s.uah-=n;s.cardHistory.push({type:'Ігрове списання',amount:n});render();
 }
 function dailyBonus(){
- if(data.dailyDay===today())return;
- data.dailyDay=today();reward(10,"Щоденний бонус");toast("+10 USDT отримано!");
+ let d=new Date().toDateString();if(s.lastDaily===d)return;
+ s.lastDaily=d;s.usdt+=10;xp(10);render();
 }
-function watchAd(){
- if(data.adDay!==today()){data.adDay=today();data.adCount=0;}
- if(data.adCount>=3){toast("На сьогодні досить!");return;}
- let btn=document.getElementById("adButton"),status=document.getElementById("adStatus");
- let left=8;btn.disabled=true;btn.textContent="Перегляд: "+left+"с";
- status.textContent="Імітація рекламного ролика...";
- adTimer=setInterval(()=>{
-  left--;btn.textContent="Перегляд: "+left+"с";
-  if(left<=0){
-   clearInterval(adTimer);data.adCount++;reward(100,"Ігрова нагорода за рекламу");
-   btn.textContent="Отримано +100";status.textContent="Ігрову нагороду зараховано!";
-   toast("+100 USDT! Гарна робота!");
-  }
+function watchDemo(){
+ if(s.adCount>=3)return;
+ let left=8,b=document.getElementById('adButton');b.disabled=true;
+ document.getElementById('adStatus').textContent='Демо: '+left+' секунд';
+ let timer=setInterval(()=>{
+  left--;document.getElementById('adStatus').textContent='Демо: '+left+' секунд';
+  if(left<=0){clearInterval(timer);s.adCount++;s.usdt+=100;xp(20);document.getElementById('adStatus').textContent='Отримано +100 ігрових USDT';render()}
  },1000);
 }
 function saveName(){
- let n=document.getElementById("nameInput").value.trim();
- if(!n){toast("Введи ім'я");return;}
- data.name=n.slice(0,22);save();render();toast("Ім'я збережено");
+ let n=document.getElementById('nameInput').value.trim();
+ if(n){s.name=n;save();render()}
 }
 function resetGame(){
- if(!confirm("Точно скинути весь ігровий прогрес?"))return;
- localStorage.removeItem("coinly20");data={...defaults,holdings:{},history:[]};render();toast("Прогрес скинуто");
+ if(confirm('Скинути весь прогрес?')){localStorage.removeItem('coinly21');location.reload()}
+}
+function render(){
+ document.getElementById('homeBalance').textContent=money(s.usdt)+' USDT';
+ document.getElementById('homeUsdt').textContent=money(s.usdt);
+ document.getElementById('homeUah').textContent=money(s.uah)+' ₴';
+ document.getElementById('level').textContent=Math.floor(s.xp/250)+1;
+ document.getElementById('cardBalance').textContent=money(s.uah)+' UAH';
+ document.getElementById('assetsTotal').textContent=money(s.usdt)+' USDT';
+ document.getElementById('profileName').textContent=s.name;
+ document.getElementById('profileStatus').textContent=s.merchant?'MERCHANT':'USER';
+ document.getElementById('profileOrders').textContent=s.total;
+ document.getElementById('profileXP').textContent=s.xp;
+ document.getElementById('dailyButton').disabled=s.lastDaily===new Date().toDateString();
+ document.getElementById('dailyButton').textContent=document.getElementById('dailyButton').disabled?'Бонус отримано':'Отримати +10 USDT';
+ document.getElementById('adButton').disabled=s.adCount>=3;
+ document.getElementById('holdings').innerHTML=Object.keys(s.holdings).map(k=>`<div class="coin"><b>${k}</b><span>${s.holdings[k]}</span></div>`).join('')||'Активів поки немає.';
+ document.getElementById('tradeHistory').innerHTML=s.history.slice(-8).reverse().map(h=>`<div class="history">${h.type} ${h.coin} · ${h.amount}<b>${money(h.total)} USDT</b></div>`).join('')||'Історії поки немає.';
+ document.getElementById('cardHistory').innerHTML=s.cardHistory.slice(-8).reverse().map(h=>`<div class="history">${h.type}<b>${money(h.amount)} ₴</b></div>`).join('')||'Операцій поки немає.';
+ document.getElementById('assetsList').innerHTML=Object.entries(s.holdings).map(([k,v])=>`<div class="coin">${k}<b>${v}</b></div>`).join('');
+ renderMarkets();renderP2P();updateTradePrice();save();
 }
 render();
+setInterval(()=>{
+ updateRate();
+ if(document.getElementById('p2p').classList.contains('active'))renderP2P();
+},5000);
 </script>
 </body>
 </html>
