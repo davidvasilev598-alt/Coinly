@@ -34,13 +34,22 @@ canvas{width:100%;height:130px}
 nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:14px 4px;box-shadow:0 -4px 20px #17243b0d}
 nav button{border:0;background:none;color:#8995a8;font-size:12px;padding:5px}
 nav button.active{color:#1769e0;font-weight:bold}
-.avatar{width:85px;height:85px;border-radius:50%;background:#e5efff;color:#1769e0;display:grid;place-items:center;font-size:38px;margin:auto auto 14px}
+.avatar{width:90px;height:90px;border-radius:50%;background:#e5efff;color:#1769e0;display:grid;place-items:center;font-size:38px;margin:0 auto 14px;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
 .profile-card{text-align:center;padding:28px 18px}
 .profile-name{font-size:22px;font-weight:bold}
 .profile-tag{color:#8995a8;font-size:13px;margin-top:6px}
 .setting-row{display:flex;justify-content:space-between;padding:17px 0;border-bottom:1px solid #edf0f5;font-size:14px}
 .setting-row:last-child{border:0}
 .tag{color:#1769e0;font-size:12px}
+.action{background:#1769e0;color:white;border:0;border-radius:12px;padding:13px 20px;font-weight:bold;width:100%;margin-top:20px}
+.modal{display:none;position:fixed;inset:0;background:#101b2b88;z-index:5;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}
+.modal-box{background:white;border-radius:22px;padding:22px;width:100%;max-width:400px}
+.modal-box h2{margin-top:0}
+input{width:100%;padding:14px;border:1px solid #dce3ef;border-radius:11px;margin:8px 0 16px;font-size:15px}
+label{font-size:13px;font-weight:bold}
+.secondary{background:#edf2fa;color:#34445c;border:0;border-radius:12px;padding:13px;width:100%;margin-top:9px}
 button{cursor:pointer}
 </style>
 </head>
@@ -55,7 +64,7 @@ button{cursor:pointer}
 <div class="card">
 <div class="small">Загальний баланс</div>
 <div class="balance">$19,837.68</div>
-<div class="change">▲ +5.24% за останні 24 години</div>
+<div>▲ +5.24% за останні 24 години</div>
 </div>
 <div class="chart">
 <strong>Графік портфеля</strong>
@@ -85,8 +94,8 @@ button{cursor:pointer}
 <h2>Ринки</h2>
 <p class="sub">Демонстраційні ціни</p>
 <div class="assets">
-<div class="asset"><div class="coin"><div class="icon btc">₿</div><div><b>Bitcoin</b><div class="sub">BTC</div></div></div><b>$95,000</b></div>
-<div class="asset"><div class="coin"><div class="icon eth">◆</div><div><b>Ethereum</b><div class="sub">ETH</div></div></div><b>$2,300</b></div>
+<div class="asset"><div class="coin"><div class="icon btc">₿</div><b>Bitcoin</b></div><b>$95,000</b></div>
+<div class="asset"><div class="coin"><div class="icon eth">◆</div><b>Ethereum</b></div><b>$2,300</b></div>
 </div>
 </section>
 
@@ -103,21 +112,36 @@ button{cursor:pointer}
 <section id="profile" class="page">
 <h2>Мій профіль</h2>
 <div class="profile-card">
-<div class="avatar">👤</div>
+<div class="avatar" id="avatar">👤</div>
 <div class="profile-name" id="profileName">COINLY User</div>
-<div class="profile-tag">@coinly_user</div>
+<div class="profile-tag" id="profileTag">@coinly_user</div>
 <div class="tag" style="margin-top:15px">DEMO ACCOUNT</div>
+<button class="action" onclick="openEditor()">✏️ Редагувати профіль</button>
 </div>
 <h3>Налаштування</h3>
 <div class="settings">
-<div class="setting-row"><span>👤 Ім'я користувача</span><span class="tag">COINLY User</span></div>
+<div class="setting-row"><span>👤 Ім'я користувача</span><span class="tag" id="settingName">COINLY User</span></div>
 <div class="setting-row"><span>🌐 Мова</span><span class="tag">Українська</span></div>
 <div class="setting-row"><span>🔒 Безпека</span><span class="tag">DEMO</span></div>
-<div class="setting-row"><span>💙 Версія</span><span class="tag">1.1.0</span></div>
+<div class="setting-row"><span>💙 Версія</span><span class="tag">1.2.0</span></div>
 </div>
 <p class="sub" style="text-align:center;margin-top:22px">COINLY · Demo Wallet</p>
 </section>
 </main>
+
+<div class="modal" id="editor">
+<div class="modal-box">
+<h2>Редагувати профіль</h2>
+<label>Твоє ім'я</label>
+<input id="nameInput" maxlength="30" placeholder="Введи ім'я">
+<label>Username</label>
+<input id="userInput" maxlength="25" placeholder="Введи username">
+<label>Фотографія профілю</label>
+<input id="photoInput" type="file" accept="image/*">
+<button class="action" onclick="saveProfile()">Зберегти зміни</button>
+<button class="secondary" onclick="closeEditor()">Скасувати</button>
+</div>
+</div>
 
 <nav>
 <button class="active" onclick="showPage('home',this)">⌂<br>Головна</button>
@@ -134,6 +158,7 @@ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'))
 button.classList.add('active');
 window.scrollTo(0,0);
 }
+
 const canvas=document.getElementById('chart');
 const ctx=canvas.getContext('2d');
 function drawChart(){
@@ -149,6 +174,52 @@ if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
 ctx.strokeStyle='#1769e0';ctx.lineWidth=3;ctx.stroke();
 }
 drawChart();
+
+function loadProfile(){
+const name=localStorage.getItem('coinly_name')||'COINLY User';
+const username=localStorage.getItem('coinly_username')||'coinly_user';
+const photo=localStorage.getItem('coinly_photo');
+document.getElementById('profileName').textContent=name;
+document.getElementById('profileTag').textContent='@'+username;
+document.getElementById('settingName').textContent=name;
+document.getElementById('avatar').innerHTML=photo?'<img src="'+photo+'" alt="Аватар">':'👤';
+}
+function openEditor(){
+document.getElementById('nameInput').value=localStorage.getItem('coinly_name')||'COINLY User';
+document.getElementById('userInput').value=localStorage.getItem('coinly_username')||'coinly_user';
+document.getElementById('editor').classList.add('show');
+}
+function closeEditor(){
+document.getElementById('editor').classList.remove('show');
+}
+function saveProfile(){
+const name=document.getElementById('nameInput').value.trim();
+const username=document.getElementById('userInput').value.trim().replace(/^@/,'').replace(/\s/g,'');
+if(!name||!username){alert('Заповни ім’я та username');return;}
+localStorage.setItem('coinly_name',name);
+localStorage.setItem('coinly_username',username);
+const file=document.getElementById('photoInput').files[0];
+if(file){
+if(!file.type.startsWith('image/')){alert('Вибери файл-зображення');return;}
+if(file.size>1500000){alert('Фото завелике. Вибери фото до 1.5 МБ');return;}
+const reader=new FileReader();
+reader.onload=function(){
+try{
+localStorage.setItem('coinly_photo',reader.result);
+loadProfile();
+closeEditor();
+alert('Профіль збережено!');
+}catch(e){alert('Не вдалося зберегти фото. Спробуй менше зображення.');}
+};
+reader.readAsDataURL(file);
+}else{
+loadProfile();
+closeEditor();
+alert('Профіль збережено!');
+}
+}
+loadProfile();
 </script>
 </body>
 </html>
+
