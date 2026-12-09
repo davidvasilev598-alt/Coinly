@@ -3,344 +3,444 @@
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>COINLY 1.3.1 LIVE</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COINLY 1.4.0</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f4f6fa;color:#172033;font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif}
-button{font:inherit;cursor:pointer}
-.app{max-width:520px;margin:auto;min-height:100vh;background:#f7f8fc;padding-bottom:85px}
-header{height:65px;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;background:white}
-.logo{font-size:24px;font-weight:850;letter-spacing:-1px;color:#2867e8}
-.logo span{color:#172033}
-.avatar{width:37px;height:37px;border-radius:50%;background:#e7efff;color:#2867e8;display:grid;place-items:center;font-weight:bold;border:0;overflow:hidden}
+body{margin:0;background:#f4f6fa;color:#172033;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:85px}
+header{padding:20px 18px 12px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:25px;font-weight:850;letter-spacing:-1px;color:#2463eb}
+.version{font-size:11px;color:#8b95a7;margin-left:5px}
+.avatar{width:39px;height:39px;border-radius:50%;background:#e6edff;color:#2463eb;display:grid;place-items:center;font-weight:800;overflow:hidden}
 .avatar img{width:100%;height:100%;object-fit:cover}
-.page{display:none;padding:20px}
-.page.active{display:block}
-.greeting{font-size:14px;color:#8992a3}
-h2{font-size:24px;margin:5px 0 18px}
-.balance-card{background:linear-gradient(135deg,#2867e8,#1747bd);border-radius:22px;color:white;padding:23px;box-shadow:0 10px 25px #2867e82b}
-.balance-label{font-size:13px;color:#dce7ff}
-.balance{font-size:34px;font-weight:800;margin:10px 0}
-.balance-bottom{display:flex;justify-content:space-between;font-size:12px;color:#dce7ff}
-.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:19px 0 25px}
-.action{border:0;background:white;border-radius:15px;padding:15px 5px;color:#26364e;box-shadow:0 3px 12px #15274a08}
-.action .symbol{display:block;font-size:22px;margin-bottom:8px;color:#2867e8}
-.action small{font-size:12px;font-weight:650}
-.section-title{display:flex;justify-content:space-between;align-items:center;margin:23px 0 12px}
-.section-title h3{font-size:17px;margin:0}
-.link{border:0;background:none;color:#2867e8;font-size:12px;font-weight:700}
-.asset{background:white;border-radius:15px;padding:14px;margin:9px 0;display:flex;align-items:center;gap:12px}
-.coin-icon{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;font-size:19px;font-weight:bold;background:#fff2df;color:#e89a20;overflow:hidden;flex-shrink:0}
+main{max-width:650px;margin:auto;padding:0 15px}
+.page{display:none}.page.active{display:block}
+h2{font-size:22px;margin:16px 0}
+h3{font-size:16px;margin:0 0 12px}
+.card{background:#fff;border-radius:19px;padding:18px;margin-bottom:14px;box-shadow:0 3px 15px #15264a08}
+.muted{color:#8993a5;font-size:13px}
+.balance-card{background:linear-gradient(135deg,#2563eb,#4788ff);color:white;border-radius:23px;padding:23px;margin:10px 0 17px;box-shadow:0 8px 25px #2463eb30}
+.balance-card .muted{color:#dbe7ff}
+.balance{font-size:34px;font-weight:800;margin:9px 0 4px;letter-spacing:-1px}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}
+.action{border:0;background:#f1f5ff;border-radius:15px;padding:14px 5px;color:#2463eb;font-weight:700;font-size:13px}
+.action span{display:block;font-size:21px;margin-bottom:6px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 12px}
+.section-head h3{margin:0}
+.link{color:#2463eb;font-size:13px;font-weight:700;border:0;background:none}
+.coin-row{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #f0f2f6}
+.coin-row:last-child{border-bottom:0}
+.coin-icon{width:39px;height:39px;border-radius:50%;background:#f3f5f9;display:grid;place-items:center;overflow:hidden;flex-shrink:0}
 .coin-icon img{width:100%;height:100%;object-fit:cover}
-.asset-info{flex:1;min-width:0}
-.asset-info strong{display:block;font-size:14px}
-.asset-info small{display:block;color:#929bad;margin-top:4px;font-size:11px}
-.asset-value{text-align:right}
-.asset-value strong{font-size:14px;display:block}
-.asset-value small{font-size:11px;color:#16a36b;display:block;margin-top:4px}
-.chart-card{background:white;border-radius:18px;padding:16px;margin-top:18px}
-.chart-top{display:flex;justify-content:space-between;align-items:center}
-.chart-top strong{font-size:16px}
-.chart-price{font-size:25px;font-weight:800;margin-top:13px}
-.change{color:#16a36b;font-size:12px;margin-top:5px}
-canvas{width:100%;height:165px;display:block;margin-top:12px}
-.periods{display:flex;justify-content:space-between;margin-top:8px}
-.period{border:0;background:#f1f4fa;color:#7b8495;border-radius:8px;padding:8px 12px;font-size:11px}
-.period.active{background:#e4edff;color:#2867e8;font-weight:bold}
-.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;height:72px;background:white;border-top:1px solid #edf0f5;display:flex;justify-content:space-around;align-items:center;padding-bottom:env(safe-area-inset-bottom);z-index:4}
-.nav{border:0;background:none;color:#9aa3b2;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:60px}
+.coin-info{flex:1;min-width:0}
+.coin-name{font-weight:750;font-size:14px}
+.coin-symbol{font-size:12px;color:#929bad;margin-top:3px;text-transform:uppercase}
+.coin-price{text-align:right;font-weight:700;font-size:14px}
+.change{font-size:12px;margin-top:4px}
+.up{color:#16a36a}.down{color:#e34d59}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #edf0f5;display:flex;justify-content:space-around;padding:9px 3px max(10px,env(safe-area-inset-bottom));z-index:10}
+.nav{border:0;background:none;color:#9aa3b3;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:55px}
 .nav span{font-size:21px}
-.nav.active{color:#2867e8;font-weight:bold}
-.market-row{display:flex;align-items:center;justify-content:space-between;background:white;border-radius:14px;padding:13px;margin:8px 0;gap:8px}
-.market-left{display:flex;gap:10px;align-items:center;min-width:0}
-.market-left strong{font-size:13px;display:block;max-width:145px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.market-left small{display:block;color:#929bad;margin-top:4px}
-.market-right{text-align:right;font-size:13px;font-weight:bold;white-space:nowrap}
-.up{color:#16a36b}.down{color:#e34d59}
-.profile-card{background:white;border-radius:18px;padding:20px;text-align:center}
-.profile-photo{width:82px;height:82px;border-radius:50%;background:#e7efff;color:#2867e8;display:grid;place-items:center;font-size:30px;font-weight:bold;margin:0 auto 12px;overflow:hidden}
-.profile-photo img{width:100%;height:100%;object-fit:cover}
-.primary{border:0;background:#2867e8;color:white;padding:13px 20px;border-radius:12px;font-weight:bold}
-.secondary{border:0;background:#edf2fb;color:#2867e8;padding:12px 17px;border-radius:11px;font-weight:bold}
-.field{text-align:left;margin:13px 0}
-.field label{display:block;color:#8992a3;font-size:12px;margin-bottom:7px}
-.field input,.search{width:100%;padding:13px;border:1px solid #e5e9f0;border-radius:10px;background:white;font-size:14px;color:#172033}
-.history{background:white;border-radius:14px;padding:16px;margin:9px 0;display:flex;justify-content:space-between;align-items:center}
-.history small{display:block;color:#929bad;margin-top:5px;font-size:11px}
-.empty{background:white;border-radius:15px;padding:28px;text-align:center;color:#8992a3;font-size:13px}
-.notice{background:#eaf1ff;color:#2867e8;padding:12px;border-radius:12px;font-size:12px;line-height:1.5;margin-top:14px}
-.live{display:inline-flex;align-items:center;gap:6px;color:#16a36b;font-size:11px;font-weight:bold}
-.dot{width:7px;height:7px;border-radius:50%;background:#16a36b;display:inline-block}
-#marketCount{font-size:11px;color:#929bad}
-.coin-rank{font-size:11px;color:#a0a7b3;width:18px}
+.nav.active{color:#2463eb;font-weight:800}
+.search{width:100%;border:1px solid #e9edf4;background:#fff;border-radius:13px;padding:13px 14px;font-size:14px;outline:none;margin-bottom:12px}
+.search:focus,input:focus,select:focus{border-color:#78a2ff}
+button{cursor:pointer}
+button:active{opacity:.8}
+.small-btn{border:0;background:#f0f4ff;color:#2463eb;border-radius:10px;padding:8px 11px;font-weight:700}
+.favorite{border:0;background:none;font-size:22px;color:#b8c0ce;padding:3px}
+.favorite.on{color:#f5ad27}
+.detail-top{display:flex;align-items:center;gap:13px;margin:18px 0}
+.detail-top .coin-icon{width:55px;height:55px}
+.detail-price{font-size:30px;font-weight:850;margin:8px 0}
+.chart-wrap{height:190px;position:relative;margin:18px 0 8px}
+canvas{width:100%;height:100%}
+.periods{display:flex;gap:8px}
+.periods button{flex:1;border:0;background:#f2f5fa;color:#718096;border-radius:9px;padding:9px 2px;font-size:12px}
+.periods button.active{background:#e8efff;color:#2463eb;font-weight:800}
+.detail-stat{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #f0f2f6;font-size:14px}
+.detail-stat:last-child{border:0}
+input,select{font:inherit}
+.field{width:100%;padding:13px;border:1px solid #e6eaf1;border-radius:12px;background:white;outline:none;margin:7px 0 13px}
+.primary{width:100%;padding:14px;border:0;border-radius:13px;background:#2463eb;color:white;font-weight:800;font-size:15px}
+.converter-result{font-size:24px;font-weight:850;color:#2463eb;margin:14px 0}
+.profile-avatar{width:76px;height:76px;border-radius:50%;background:#e6edff;display:grid;place-items:center;margin:5px auto 12px;font-size:30px;color:#2463eb;overflow:hidden}
+.profile-avatar img{width:100%;height:100%;object-fit:cover}
+.empty{text-align:center;padding:28px 12px;color:#8993a5;font-size:14px}
+.back{border:0;background:none;color:#2463eb;font-size:14px;font-weight:750;padding:8px 0}
+.notice{font-size:12px;color:#8b95a7;line-height:1.5}
+@media(min-width:650px){main{padding:0 22px}}
 </style>
 </head>
 <body>
-<div class="app">
+
 <header>
- <div class="logo">COIN<span>LY</span></div>
- <button class="avatar" id="headerAvatar" onclick="showPage('profile')">C</button>
+  <div><span class="logo">COINLY</span><span class="version">1.4.0 LIVE</span></div>
+  <div class="avatar" id="headerAvatar">C</div>
 </header>
 
+<main>
 <section class="page active" id="home">
- <div class="greeting">Вітаємо у COINLY</div>
- <h2>Мій гаманець</h2>
- <div class="balance-card">
-  <div class="balance-label">Загальний баланс</div>
-  <div class="balance" id="totalBalance">$0.00</div>
-  <div class="balance-bottom"><span>Демо-гаманець</span><span id="liveStatus">Завантаження...</span></div>
- </div>
- <div class="actions">
-  <button class="action" onclick="showPage('receive')"><span class="symbol">↓</span><small>Отримати</small></button>
-  <button class="action" onclick="showPage('send')"><span class="symbol">↑</span><small>Надіслати</small></button>
-  <button class="action" onclick="showPage('activity')"><span class="symbol">↗</span><small>Історія</small></button>
- </div>
- <div class="section-title"><h3>Мої активи</h3><button class="link" onclick="showPage('wallet')">Усі активи →</button></div>
- <div id="homeAssets"></div>
- <div class="section-title"><h3>Графік ринку</h3><span class="live"><i class="dot"></i> LIVE</span></div>
- <div class="chart-card">
-  <div class="chart-top"><strong id="chartCoin">₿ Bitcoin</strong><button class="link" onclick="switchCoin()">Змінити ↻</button></div>
-  <div class="chart-price" id="chartPrice">Завантаження...</div>
-  <div class="change" id="chartChange">Очікування даних</div>
-  <canvas id="chart"></canvas>
-  <div class="periods">
-   <button class="period active" onclick="setPeriod('1D',this)">1D</button>
-   <button class="period" onclick="setPeriod('1W',this)">1W</button>
-   <button class="period" onclick="setPeriod('1M',this)">1M</button>
-   <button class="period" onclick="setPeriod('1Y',this)">1Y</button>
+  <h2>Головна</h2>
+  <div class="balance-card">
+    <div class="muted">Загальний баланс</div>
+    <div class="balance" id="totalBalance">$0.00</div>
+    <div class="muted">Демо-портфель COINLY</div>
   </div>
-  <div style="font-size:10px;color:#929bad;margin-top:9px" id="chartNote">Графік зміни ціни під час роботи COINLY</div>
- </div>
+  <div class="actions">
+    <button class="action" onclick="demoAction('Отримання')"><span>↓</span>Отримати</button>
+    <button class="action" onclick="demoAction('Надсилання')"><span>↑</span>Надіслати</button>
+    <button class="action" onclick="showPage('activity')"><span>↗</span>Історія</button>
+  </div>
+  <div class="section-head"><h3>Мої активи</h3><button class="link" onclick="showPage('wallet')">Усі активи →</button></div>
+  <div class="card" id="homeAssets"><div class="empty">Завантаження активів...</div></div>
+  <div class="section-head"><h3>Ринок</h3><button class="link" onclick="showPage('market')">Увесь ринок →</button></div>
+  <div class="card" id="homeMarket"><div class="empty">Завантаження...</div></div>
 </section>
 
 <section class="page" id="wallet">
- <div class="greeting">COINLY WALLET</div><h2>Мої активи</h2>
- <div class="balance-card"><div class="balance-label">Загальна вартість</div><div class="balance" id="walletBalance">$0.00</div><div class="balance-bottom"><span>Усі криптоактиви</span><span>DEMO</span></div></div>
- <div class="section-title"><h3>Мої монети</h3></div>
- <div id="walletAssets"></div>
- <div class="notice">Це демонстраційний гаманець. Кількість монет можна буде налаштувати окремо. Ціни беруться з ринку.</div>
+  <h2>Гаманець</h2>
+  <div class="balance-card">
+    <div class="muted">Вартість портфеля</div>
+    <div class="balance" id="walletBalance">$0.00</div>
+    <div class="muted">Ваші демоактиви</div>
+  </div>
+  <div class="section-head"><h3>Активи</h3></div>
+  <div class="card" id="walletAssets"></div>
 </section>
 
 <section class="page" id="market">
- <div class="greeting">Актуальні котирування</div><h2>Ринок</h2>
- <div class="live"><i class="dot"></i> Живі ринкові дані</div>
- <div class="section-title"><h3>Криптовалюти</h3><span id="marketCount">Завантаження...</span></div>
- <input class="search" id="search" placeholder="Пошук монети: Bitcoin, BTC..." oninput="renderMarket()">
- <div style="display:flex;justify-content:space-between;margin:12px 2px;font-size:10px;color:#929bad"><span>АКТИВ</span><span>ЦІНА / 24 ГОД</span></div>
- <div id="marketAssets"></div>
- <button class="secondary" style="width:100%;margin-top:12px" onclick="loadMarket()">Оновити ринок ↻</button>
- <div class="notice">Показуємо до 100 криптовалют за ринковою капіталізацією. Дані оновлюються автоматично приблизно кожні 30 секунд.</div>
+  <h2>Ринок</h2>
+  <div class="card">
+    <div class="section-head"><h3>Обране ⭐</h3></div>
+    <div id="favoriteList"><div class="empty">Додайте монети в обране</div></div>
+  </div>
+  <input class="search" id="marketSearch" placeholder="Пошук криптовалюти..." oninput="renderMarket()">
+  <div class="section-head"><h3>Популярні монети</h3><span class="muted" id="marketStatus">LIVE</span></div>
+  <div class="card" id="marketList"><div class="empty">Завантаження ринку...</div></div>
+</section>
+
+<section class="page" id="converter">
+  <h2>Конвертер</h2>
+  <div class="card">
+    <div class="muted">Віддаєте</div>
+    <input class="field" id="convertAmount" type="number" min="0" value="100" oninput="calculateConversion()">
+    <select class="field" id="convertFrom" onchange="calculateConversion()"></select>
+    <div style="text-align:center;font-size:25px;color:#2463eb;margin:2px">⇅</div>
+    <div class="muted">Отримуєте</div>
+    <select class="field" id="convertTo" onchange="calculateConversion()"></select>
+    <div class="muted">Орієнтовний результат</div>
+    <div class="converter-result" id="convertResult">Завантаження...</div>
+    <div class="notice" id="convertRate">Курс оновлюється разом із ринком.</div>
+  </div>
+  <p class="notice">Конвертер показує приблизну вартість за ринковими цінами. Це не реальний обмін і не створює транзакцій.</p>
 </section>
 
 <section class="page" id="activity">
- <div class="greeting">Історія гаманця</div><h2>Активність</h2>
- <div id="historyList"><div class="empty">Поки що операцій немає.</div></div>
-</section>
-
-<section class="page" id="receive">
- <div class="greeting">Демо-функція</div><h2>Отримати</h2>
- <div class="profile-card"><div style="font-size:45px;color:#2867e8">↓</div><h3>Отримання криптовалюти</h3><p style="color:#8992a3;font-size:13px">У реальній версії тут буде адреса твого гаманця та QR-код.</p><div class="notice">Демо-адреса не приймає справжні кошти.</div></div>
-</section>
-
-<section class="page" id="send">
- <div class="greeting">Демо-функція</div><h2>Надіслати</h2>
- <div class="profile-card"><div style="font-size:45px;color:#2867e8">↑</div><h3>Переказ криптовалюти</h3><p style="color:#8992a3;font-size:13px">Функція реальних переказів поки не підключена.</p><div class="notice">Тут не можна надсилати справжні кошти.</div></div>
+  <h2>Активність</h2>
+  <div class="card" id="activityList"><div class="empty">Поки немає операцій</div></div>
 </section>
 
 <section class="page" id="profile">
- <div class="greeting">Особистий кабінет</div><h2>Мій профіль</h2>
- <div class="profile-card"><div class="profile-photo" id="profilePhoto">C</div><h3 id="profileName">Користувач COINLY</h3><p style="font-size:12px;color:#8992a3">Демо-акаунт</p><button class="secondary" onclick="document.getElementById('photoInput').click()">Змінити фото</button><input type="file" id="photoInput" accept="image/*" hidden onchange="changePhoto(event)"></div>
- <div class="chart-card" style="margin-top:15px"><h3 style="margin-top:0">Налаштування профілю</h3><div class="field"><label>Ім'я користувача</label><input id="nameInput" placeholder="Твоє ім'я"></div><div class="field"><label>Електронна пошта</label><input id="emailInput" placeholder="example@email.com"></div><button class="primary" style="width:100%" onclick="saveProfile()">Зберегти зміни</button></div>
- <div class="notice">COINLY 1.3.1 LIVE · Wallet Demo</div>
+  <h2>Профіль</h2>
+  <div class="card" style="text-align:center">
+    <div class="profile-avatar" id="profileAvatar">C</div>
+    <label class="small-btn" for="photoInput">Змінити фото</label>
+    <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="changePhoto(event)">
+    <div style="text-align:left;margin-top:25px">
+      <div class="muted">Ім'я</div>
+      <input class="field" id="profileName" placeholder="Ваше ім'я">
+      <div class="muted">Email</div>
+      <input class="field" id="profileEmail" placeholder="Ваш email">
+      <button class="primary" onclick="saveProfile()">Зберегти зміни</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="detail-stat"><span>Версія</span><b>COINLY 1.4.0</b></div>
+    <div class="detail-stat"><span>Тип гаманця</span><b>Demo Wallet</b></div>
+    <div class="detail-stat"><span>Котирування</span><b>CoinGecko LIVE</b></div>
+  </div>
 </section>
 
+<section class="page" id="coinDetail">
+  <button class="back" onclick="showPage('market')">← Назад до ринку</button>
+  <div id="coinDetailContent"></div>
+</section>
+</main>
+
 <nav class="bottom">
- <button class="nav active" data-page="home" onclick="showPage('home')"><span>⌂</span>Головна</button>
- <button class="nav" data-page="wallet" onclick="showPage('wallet')"><span>▣</span>Гаманець</button>
- <button class="nav" data-page="market" onclick="showPage('market')"><span>◈</span>Ринок</button>
- <button class="nav" data-page="activity" onclick="showPage('activity')"><span>↗</span>Активність</button>
- <button class="nav" data-page="profile" onclick="showPage('profile')"><span>♙</span>Профіль</button>
+  <button class="nav active" data-page="home" onclick="showPage('home')"><span>⌂</span>Головна</button>
+  <button class="nav" data-page="wallet" onclick="showPage('wallet')"><span>▣</span>Гаманець</button>
+  <button class="nav" data-page="market" onclick="showPage('market')"><span>◈</span>Ринок</button>
+  <button class="nav" data-page="converter" onclick="showPage('converter')"><span>⇄</span>Обмін</button>
+  <button class="nav" data-page="profile" onclick="showPage('profile')"><span>♙</span>Профіль</button>
 </nav>
-</div>
 
 <script>
-const API='https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=100&page=1&sparkline=false&price_change_percentage=24h';
+const API="https://api.coingecko.com/api/v3";
+const STORAGE_KEY="coinly131";
 let coins=[];
-let selectedCoin='bitcoin';
-let period='1D';
-let history=[];
-let profile={name:'Користувач COINLY',email:'',photo:''};
-let snapshots={};
-let lastUpdate=null;
-let loading=false;
+let selectedCoin=null;
+let chartPeriod="1";
+let chartData=[];
+let chartRequest=0;
 
-const holdings={
- bitcoin:0,ethereum:0,tether:0,binancecoin:0,solana:0
+let saved={};
+try{saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}")}catch(e){saved={}}
+
+let holdings=saved.holdings||saved.balances||{
+  bitcoin:0,ethereum:0,tether:0,binancecoin:0,solana:0
 };
+let favorites=saved.favorites||[];
+let profile=saved.profile||{name:"",email:"",photo:""};
+let activities=saved.activities||[];
 
-try{
- const saved=JSON.parse(localStorage.getItem('coinly131'));
- if(saved){
-  profile=saved.profile||profile;
-  history=saved.history||[];
-  Object.assign(holdings,saved.holdings||{});
- }
-}catch(e){}
-
-function save(){
- localStorage.setItem('coinly131',JSON.stringify({profile,history,holdings}));
+function saveData(){
+  localStorage.setItem(STORAGE_KEY,JSON.stringify({
+    ...saved,holdings,favorites,profile,activities
+  }));
 }
 function money(n){
- if(!Number.isFinite(n))return '$0.00';
- return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  return new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:n<1?6:2}).format(Number(n)||0);
 }
-function price(n){
- if(n>=1000)return '$'+n.toLocaleString('en-US',{maximumFractionDigits:2});
- if(n>=1)return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:4});
- return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:8});
+function number(n){
+  return new Intl.NumberFormat("en-US",{maximumFractionDigits:8}).format(Number(n)||0);
 }
+function changeClass(n){return Number(n)>=0?"up":"down"}
+function changeText(n){return (Number(n)>=0?"+":"")+Number(n||0).toFixed(2)+"%"}
+function getCoin(id){return coins.find(c=>c.id===id)}
 function coinIcon(c){
- return c.image?`<img src="${c.image}" alt="">`:c.symbol.toUpperCase().slice(0,1);
+  return `<div class="coin-icon"><img src="${c.image||""}" alt="" onerror="this.style.display='none'"></div>`;
 }
-function valueOf(c){
- return (holdings[c.id]||0)*c.current_price;
+function coinRow(c,showHolding=false){
+  if(!c)return "";
+  const amount=Number(holdings[c.id]||0);
+  return `<div class="coin-row" onclick="openCoin('${c.id}')">
+    ${coinIcon(c)}
+    <div class="coin-info"><div class="coin-name">${c.name}</div><div class="coin-symbol">${c.symbol}</div>
+    ${showHolding?`<div class="muted">${number(amount)} ${c.symbol.toUpperCase()}</div>`:""}</div>
+    <div class="coin-price">${money(c.current_price)}
+      <div class="change ${changeClass(c.price_change_percentage_24h)}">${changeText(c.price_change_percentage_24h)}</div>
+      ${showHolding?`<div class="muted">${money(amount*c.current_price)}</div>`:""}
+    </div>
+    ${showHolding?"":""}
+  </div>`;
 }
-function total(){
- return coins.reduce((s,c)=>s+valueOf(c),0);
+function portfolioValue(){
+  return coins.reduce((sum,c)=>sum+(Number(holdings[c.id]||0)*Number(c.current_price||0)),0);
 }
-function assetHTML(c){
- const amount=holdings[c.id]||0;
- return `<div class="asset">
- <div class="coin-icon">${coinIcon(c)}</div>
- <div class="asset-info"><strong>${c.name}</strong><small>${c.symbol.toUpperCase()} · ${price(c.current_price)}</small></div>
- <div class="asset-value"><strong>${money(valueOf(c))}</strong><small>${amount} ${c.symbol.toUpperCase()}</small></div>
- </div>`;
+function updateBalances(){
+  const total=money(portfolioValue());
+  document.getElementById("totalBalance").textContent=total;
+  document.getElementById("walletBalance").textContent=total;
 }
-function updateWallet(){
- document.getElementById('totalBalance').textContent=money(total());
- document.getElementById('walletBalance').textContent=money(total());
- const owned=coins.filter(c=>(holdings[c.id]||0)>0);
- const shown=owned.length?owned:coins.filter(c=>['bitcoin','ethereum','tether'].includes(c.id));
- document.getElementById('homeAssets').innerHTML=shown.slice(0,5).map(assetHTML).join('')||'<div class="empty">Завантаження активів...</div>';
- document.getElementById('walletAssets').innerHTML=shown.map(assetHTML).join('')||'<div class="empty">Завантаження активів...</div>';
+function renderAssets(){
+  const owned=coins.filter(c=>Number(holdings[c.id]||0)>0);
+  const html=owned.length?owned.map(c=>coinRow(c,true)).join(""):'<div class="empty">У вас поки немає активів.<br>Демоактиви можна додати вручну в наступній версії.</div>';
+  document.getElementById("homeAssets").innerHTML=html;
+  document.getElementById("walletAssets").innerHTML=html;
+  updateBalances();
 }
 function renderMarket(){
- const q=(document.getElementById('search').value||'').toLowerCase().trim();
- const filtered=coins.filter(c=>c.name.toLowerCase().includes(q)||c.symbol.toLowerCase().includes(q));
- document.getElementById('marketCount').textContent=filtered.length+' монет';
- document.getElementById('marketAssets').innerHTML=filtered.map((c,i)=>{
-  const change=c.price_change_percentage_24h||0;
-  return `<div class="market-row">
-   <div class="market-left"><span class="coin-rank">${i+1}</span><div class="coin-icon">${coinIcon(c)}</div><div><strong>${c.name}</strong><small>${c.symbol.toUpperCase()}</small></div></div>
-   <div class="market-right">${price(c.current_price)}<div class="${change>=0?'up':'down'}" style="font-size:11px;margin-top:4px">${change>0?'+':''}${change.toFixed(2)}%</div></div>
-  </div>`;
- }).join('')||'<div class="empty">Монету не знайдено.</div>';
+  const query=(document.getElementById("marketSearch")?.value||"").toLowerCase();
+  const filtered=coins.filter(c=>
+    c.name.toLowerCase().includes(query)||c.symbol.toLowerCase().includes(query)
+  );
+  document.getElementById("marketList").innerHTML=filtered.length?
+    filtered.map(c=>`<div style="display:flex;align-items:center">
+      <div style="flex:1">${coinRow(c)}</div>
+      <button class="favorite ${favorites.includes(c.id)?"on":""}" onclick="event.stopPropagation();toggleFavorite('${c.id}')">${favorites.includes(c.id)?"★":"☆"}</button>
+    </div>`).join(""):'<div class="empty">Монет не знайдено</div>';
+  const favs=favorites.map(getCoin).filter(Boolean);
+  document.getElementById("favoriteList").innerHTML=favs.length?
+    favs.map(c=>`<div style="display:flex;align-items:center">
+      <div style="flex:1">${coinRow(c)}</div>
+      <button class="favorite on" onclick="toggleFavorite('${c.id}')">★</button>
+    </div>`).join(""):'<div class="empty">Натисніть ☆ біля монети, щоб додати її сюди.</div>';
 }
-async function loadMarket(){
- if(loading)return;
- loading=true;
- document.getElementById('liveStatus').textContent='Оновлення...';
- try{
-  const response=await fetch(API,{cache:'no-store'});
-  if(!response.ok)throw new Error('API '+response.status);
-  const data=await response.json();
-  if(!Array.isArray(data)||!data.length)throw new Error('Немає даних');
-  coins=data;
-  lastUpdate=new Date();
-  coins.forEach(c=>{
-   if(!snapshots[c.id])snapshots[c.id]=[];
-   snapshots[c.id].push({time:Date.now(),price:c.current_price});
-   if(snapshots[c.id].length>300)snapshots[c.id].shift();
-  });
-  document.getElementById('liveStatus').textContent='● LIVE';
-  updateWallet();
-  renderMarket();
-  updateChart();
- }catch(error){
-  document.getElementById('liveStatus').textContent='Немає зв’язку';
-  document.getElementById('marketCount').textContent='Помилка завантаження';
-  console.error(error);
- }finally{loading=false}
+function renderHomeMarket(){
+  const top=coins.slice(0,5);
+  document.getElementById("homeMarket").innerHTML=top.map(c=>coinRow(c)).join("")||'<div class="empty">Немає даних</div>';
 }
-function showPage(id){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===id));
- if(id==='home')updateChart();
+function toggleFavorite(id){
+  favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
+  saveData();renderMarket();
 }
-function switchCoin(){
- selectedCoin=selectedCoin==='bitcoin'?'ethereum':'bitcoin';
- updateChart();
+function showPage(page){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(page).classList.add("active");
+  document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.page===page));
+  if(page==="market")renderMarket();
+  if(page==="wallet")renderAssets();
+  if(page==="converter")setupConverter();
+  window.scrollTo(0,0);
 }
-function setPeriod(p,el){
- period=p;
- document.querySelectorAll('.period').forEach(b=>b.classList.remove('active'));
- el.classList.add('active');
- updateChart();
-}
-function updateChart(){
- const c=coins.find(x=>x.id===selectedCoin);
- const canvas=document.getElementById('chart');
- if(!c){
-  document.getElementById('chartPrice').textContent='Завантаження...';
-  return;
- }
- document.getElementById('chartCoin').textContent=(c.symbol.toUpperCase()==='BTC'?'₿ ':'◆ ')+c.name;
- document.getElementById('chartPrice').textContent=price(c.current_price);
- const change=c.price_change_percentage_24h||0;
- document.getElementById('chartChange').textContent=(change>0?'+':'')+change.toFixed(2)+'% за 24 години';
- document.getElementById('chartNote').textContent='Живі точки з моменту відкриття COINLY · '+period;
- const rect=canvas.getBoundingClientRect();
- const w=rect.width,h=165,dpr=window.devicePixelRatio||1;
- canvas.width=w*dpr;canvas.height=h*dpr;
- const ctx=canvas.getContext('2d');
- ctx.scale(dpr,dpr);
- ctx.clearRect(0,0,w,h);
- ctx.strokeStyle='#e7edf7';ctx.lineWidth=1;
- for(let y=25;y<h;y+=35){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
- let data=(snapshots[c.id]||[]).map(x=>x.price);
- if(data.length<2)data=[c.current_price*.995,c.current_price];
- if(period==='1D')data=data.slice(-300);
- if(period==='1W')data=data.slice(-300);
- if(period==='1M')data=data.slice(-300);
- if(period==='1Y')data=data.slice(-300);
- const min=Math.min(...data),max=Math.max(...data);
- const coords=data.map((v,i)=>({x:i*w/Math.max(1,data.length-1),y:h-12-(v-min)/(max-min||1)*(h-28)}));
- ctx.beginPath();
- coords.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));
- ctx.strokeStyle='#2867e8';ctx.lineWidth=2.5;ctx.stroke();
- ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.closePath();
- const grad=ctx.createLinearGradient(0,0,0,h);
- grad.addColorStop(0,'#2867e833');grad.addColorStop(1,'#2867e800');
- ctx.fillStyle=grad;ctx.fill();
+function demoAction(type){
+  alert(type+" — це демонстраційна функція. Реальні перекази поки не підключені.");
 }
 function saveProfile(){
- const n=document.getElementById('nameInput').value.trim();
- profile.name=n||'Користувач COINLY';
- profile.email=document.getElementById('emailInput').value.trim();
- document.getElementById('profileName').textContent=profile.name;
- save();alert('Профіль збережено!');
+  profile.name=document.getElementById("profileName").value.trim();
+  profile.email=document.getElementById("profileEmail").value.trim();
+  saveData();updateProfile();alert("Профіль збережено!");
+}
+function updateProfile(){
+  document.getElementById("profileName").value=profile.name||"";
+  document.getElementById("profileEmail").value=profile.email||"";
+  const avatar=profile.photo?`<img src="${profile.photo}">`:(profile.name?profile.name[0].toUpperCase():"C");
+  document.getElementById("profileAvatar").innerHTML=avatar;
+  document.getElementById("headerAvatar").innerHTML=avatar;
 }
 function changePhoto(event){
- const file=event.target.files[0];if(!file)return;
- if(file.size>2*1024*1024){alert('Фото має бути менше 2 МБ');return}
- const reader=new FileReader();
- reader.onload=()=>{profile.photo=reader.result;renderPhoto();save()};
- reader.readAsDataURL(file);
+  const file=event.target.files[0];if(!file)return;
+  if(file.size>2*1024*1024){alert("Фото має бути менше 2 МБ.");return}
+  const reader=new FileReader();
+  reader.onload=()=>{
+    profile.photo=reader.result;saveData();updateProfile();
+  };
+  reader.readAsDataURL(file);
 }
-function renderPhoto(){
- const html=profile.photo?`<img src="${profile.photo}">`:'C';
- document.getElementById('profilePhoto').innerHTML=html;
- document.getElementById('headerAvatar').innerHTML=html;
+function renderActivity(){
+  document.getElementById("activityList").innerHTML=activities.length?
+    activities.map(a=>`<div class="detail-stat"><span>${a.type} · ${a.date}</span><b>${a.amount}</b></div>`).join(""):'<div class="empty">Поки немає операцій</div>';
 }
-document.getElementById('nameInput').value=profile.name;
-document.getElementById('emailInput').value=profile.email;
-document.getElementById('profileName').textContent=profile.name;
-renderPhoto();
+
+function setupConverter(){
+  const from=document.getElementById("convertFrom");
+  const to=document.getElementById("convertTo");
+  if(!coins.length)return;
+  const previousFrom=from.value||"tether";
+  const previousTo=to.value||"bitcoin";
+  const options=coins.map(c=>`<option value="${c.id}">${c.symbol.toUpperCase()} — ${c.name}</option>`).join("");
+  from.innerHTML=options;to.innerHTML=options;
+  from.value=getCoin(previousFrom)?previousFrom:(getCoin("tether")?"tether":coins[0].id);
+  to.value=getCoin(previousTo)?previousTo:(getCoin("bitcoin")?"bitcoin":coins[1]?.id||coins[0].id);
+  calculateConversion();
+}
+function calculateConversion(){
+  const amount=Number(document.getElementById("convertAmount").value);
+  const from=getCoin(document.getElementById("convertFrom").value);
+  const to=getCoin(document.getElementById("convertTo").value);
+  if(!from||!to||!Number.isFinite(amount)||amount<0){
+    document.getElementById("convertResult").textContent="Введіть суму";
+    return;
+  }
+  const result=amount*from.current_price/to.current_price;
+  document.getElementById("convertResult").textContent=number(result)+" "+to.symbol.toUpperCase();
+  document.getElementById("convertRate").textContent=
+    `1 ${from.symbol.toUpperCase()} ≈ ${number(from.current_price/to.current_price)} ${to.symbol.toUpperCase()}`;
+}
+
+async function openCoin(id){
+  const c=getCoin(id);if(!c)return;
+  selectedCoin=c;
+  showPage("coinDetail");
+  document.getElementById("coinDetailContent").innerHTML=`
+    <div class="detail-top">${coinIcon(c)}<div><h2 style="margin:0">${c.name}</h2><div class="muted">${c.symbol.toUpperCase()}</div></div>
+      <button class="favorite ${favorites.includes(id)?"on":""}" style="margin-left:auto" onclick="toggleFavorite('${id}');openCoin('${id}')">${favorites.includes(id)?"★":"☆"}</button>
+    </div>
+    <div class="card">
+      <div class="muted">Поточна ціна</div>
+      <div class="detail-price">${money(c.current_price)}</div>
+      <div class="change ${changeClass(c.price_change_percentage_24h)}">${changeText(c.price_change_percentage_24h)} за 24 години</div>
+      <div class="chart-wrap"><canvas id="detailChart"></canvas></div>
+      <div class="periods">
+        <button class="active" onclick="loadCoinChart('1',this)">1Д</button>
+        <button onclick="loadCoinChart('7',this)">1Т</button>
+        <button onclick="loadCoinChart('30',this)">1М</button>
+        <button onclick="loadCoinChart('365',this)">1Р</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Інформація про актив</h3>
+      <div class="detail-stat"><span>Моя кількість</span><b>${number(holdings[id]||0)} ${c.symbol.toUpperCase()}</b></div>
+      <div class="detail-stat"><span>Вартість у портфелі</span><b>${money((holdings[id]||0)*c.current_price)}</b></div>
+      <div class="detail-stat"><span>Зміна за 24 години</span><b class="${changeClass(c.price_change_percentage_24h)}">${changeText(c.price_change_percentage_24h)}</b></div>
+      <div class="detail-stat"><span>Ринкова капіталізація</span><b>${money(c.market_cap)}</b></div>
+      <div class="detail-stat"><span>Обсяг за 24 години</span><b>${money(c.total_volume)}</b></div>
+      <div class="detail-stat"><span>Місце за капіталізацією</span><b>#${c.market_cap_rank||"—"}</b></div>
+    </div>
+    <p class="notice">Це інформаційна сторінка демогаманця. Тут не можна купувати або продавати реальні активи.</p>`;
+  chartPeriod="1";loadCoinChart("1");
+}
+async function loadCoinChart(days,button){
+  if(!selectedCoin)return;
+  chartPeriod=days;
+  if(button){
+    document.querySelectorAll(".periods button").forEach(b=>b.classList.remove("active"));
+    button.classList.add("active");
+  }
+  const request=++chartRequest;
+  const canvas=document.getElementById("detailChart");
+  if(!canvas)return;
+  const ctx=canvas.getContext("2d");
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="#8993a5";ctx.font="13px sans-serif";
+  ctx.fillText("Завантаження графіка...",12,30);
+  try{
+    const response=await fetch(`${API}/coins/${selectedCoin.id}/market_chart?vs_currency=usd&days=${days}`);
+    if(!response.ok)throw new Error("Chart unavailable");
+    const data=await response.json();
+    if(request!==chartRequest)return;
+    chartData=data.prices.map(p=>p[1]);
+    drawChart();
+  }catch(e){
+    if(request!==chartRequest)return;
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle="#8993a5";ctx.font="13px sans-serif";
+    ctx.fillText("Графік тимчасово недоступний",12,30);
+  }
+}
+function drawChart(){
+  const canvas=document.getElementById("detailChart");if(!canvas||!chartData.length)return;
+  const rect=canvas.getBoundingClientRect();
+  const dpr=window.devicePixelRatio||1;
+  canvas.width=rect.width*dpr;canvas.height=rect.height*dpr;
+  const ctx=canvas.getContext("2d");ctx.scale(dpr,dpr);
+  const w=rect.width,h=rect.height,pad=8;
+  const min=Math.min(...chartData),max=Math.max(...chartData);
+  const range=max-min||1;
+  ctx.clearRect(0,0,w,h);
+  ctx.strokeStyle="#e8edf5";ctx.lineWidth=1;
+  for(let i=1;i<4;i++){let y=h*i/4;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
+  const points=chartData.map((v,i)=>({
+    x:pad+i/(chartData.length-1||1)*(w-pad*2),
+    y:h-pad-(v-min)/range*(h-pad*2)
+  }));
+  ctx.beginPath();
+  points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));
+  ctx.strokeStyle=chartData[chartData.length-1]>=chartData[0]?"#16a36a":"#e34d59";
+  ctx.lineWidth=2.5;ctx.lineJoin="round";ctx.stroke();
+  const last=points[points.length-1];
+  ctx.lineTo(last.x,h);ctx.lineTo(points[0].x,h);ctx.closePath();
+  ctx.globalAlpha=.08;ctx.fillStyle=chartData[chartData.length-1]>=chartData[0]?"#16a36a":"#e34d59";ctx.fill();ctx.globalAlpha=1;
+}
+
+async function loadMarket(){
+  const status=document.getElementById("marketStatus");
+  try{
+    const response=await fetch(`${API}/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=100&page=1&sparkline=false&price_change_percentage=24h`);
+    if(!response.ok)throw new Error("API "+response.status);
+    const data=await response.json();
+    if(!Array.isArray(data))throw new Error("Invalid data");
+    coins=data;
+    saved.lastMarket=Date.now();
+    renderAssets();renderMarket();renderHomeMarket();setupConverter();
+    status.textContent="LIVE · Оновлено";
+    status.style.color="#16a36a";
+    saveData();
+  }catch(e){
+    status.textContent="Немає з'єднання";
+    status.style.color="#e34d59";
+    if(!coins.length){
+      document.getElementById("marketList").innerHTML='<div class="empty">Не вдалося завантажити котирування. Перевірте інтернет і перезавантажте сторінку.</div>';
+      document.getElementById("homeMarket").innerHTML='<div class="empty">Ринок тимчасово недоступний</div>';
+    }
+  }
+}
+updateProfile();
+renderActivity();
 loadMarket();
-setInterval(loadMarket,30000);
-window.addEventListener('resize',updateChart);
+setInterval(loadMarket,60000);
+window.addEventListener("resize",()=>{if(chartData.length)drawChart()});
 </script>
 </body>
 </html>
