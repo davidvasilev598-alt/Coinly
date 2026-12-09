@@ -3,251 +3,417 @@
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>COINLY P2P</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#101318">
+<title>COINLY P2P 3.0</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b0e11;color:#eaecef;font:14px Arial,sans-serif}
-header{height:60px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;background:#181a20;border-bottom:1px solid #292d35;position:sticky;top:0;z-index:5}
-.logo{font-size:23px;font-weight:bold;color:#f0b90b}
+body{margin:0;background:#101318;color:#eaecef;font-family:Arial,sans-serif;font-size:14px}
 button,input,select{font:inherit}
-button{border:0;border-radius:6px;padding:11px 14px;background:#f0b90b;color:#111;font-weight:bold;cursor:pointer}
-button.dark{background:#292d35;color:#eaecef}
-button.green{background:#0ecb81;color:#081b13}
-button.red{background:#f6465d;color:white}
-button:disabled{opacity:.4}
-nav{display:flex;overflow:auto;background:#181a20;border-bottom:1px solid #292d35}
-nav button{flex:1;white-space:nowrap;background:none;color:#929aa5;border-radius:0;padding:15px 12px}
-nav button.active{color:#f0b90b;border-bottom:2px solid #f0b90b}
-main{max-width:1100px;margin:auto;padding:18px}
-h2{font-size:21px;margin:8px 0 18px}
-h3{font-size:16px;margin:10px 0}
-.muted{color:#929aa5;font-size:12px}
-.greenText{color:#0ecb81}.redText{color:#f6465d}.yellow{color:#f0b90b}
-.panel{background:#181a20;border:1px solid #292d35;border-radius:10px;padding:15px;margin-bottom:14px}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.tabs{display:flex;gap:8px;margin:12px 0}
-.tabs button{flex:1}
-input,select{background:#0b0e11;color:#eaecef;border:1px solid #363c45;border-radius:6px;padding:12px;width:100%;margin:5px 0 12px}
-label{display:block;color:#929aa5;font-size:12px;margin-top:7px}
-.offer{background:#181a20;border:1px solid #292d35;border-radius:10px;padding:14px;margin:10px 0}
-.offerTop{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.avatar{width:34px;height:34px;border-radius:50%;background:#343a46;display:grid;place-items:center;font-weight:bold;color:#f0b90b}
-.price{font-size:22px;font-weight:bold;margin:12px 0}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
-.stat{background:#181a20;border-radius:8px;padding:13px}
-.stat b{display:block;font-size:18px;margin-top:6px}
-.pill{font-size:11px;padding:4px 7px;border-radius:4px;background:#292d35;color:#b7bdc6}
-.actions{display:flex;gap:8px}.actions button{flex:1}
-.hidden{display:none!important}
-.orderStatus{padding:8px;border-radius:6px;background:#292d35;margin:10px 0}
-.chatline{padding:10px;background:#292d35;border-radius:8px;margin:7px 0;max-width:85%}
-.chatline.mine{margin-left:auto;background:#3b3420}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#181a20;border-top:1px solid #292d35;padding:9px;text-align:center;color:#929aa5;font-size:11px}
-@media(min-width:750px){.offer{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr auto;align-items:center;gap:14px}.offer .price{margin:0}.offer .actions{min-width:110px}}
+button{cursor:pointer;border:0}
+.top{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 17px;border-bottom:1px solid #292d35;background:#161a21;position:sticky;top:0;z-index:5}
+.logo{font-size:23px;font-weight:900;color:#f0b90b;letter-spacing:1px}
+.topright{display:flex;gap:17px;align-items:center;color:#aaa}
+.nav{display:flex;overflow:auto;background:#161a21;border-bottom:1px solid #292d35;padding:0 12px;gap:24px;scrollbar-width:none}
+.nav button{background:none;color:#999;padding:15px 4px;white-space:nowrap;border-bottom:2px solid transparent}
+.nav button.active{color:#f0b90b;border-color:#f0b90b}
+main{max-width:1100px;margin:auto;padding:18px 14px 90px}
+h2{font-size:21px;margin:8px 0 20px}
+h3{font-size:16px;margin:0 0 15px}
+.muted{color:#848e9c}
+.yellow{color:#f0b90b}
+.green{color:#0ecb81}
+.red{color:#f6465d}
+.panel{background:#181d25;border:1px solid #292f3a;border-radius:10px;padding:16px;margin-bottom:15px}
+.tabs{display:flex;gap:9px;margin-bottom:18px}
+.tabs button{flex:1;padding:12px;border-radius:6px;background:#252a33;color:#aaa;font-weight:bold}
+.tabs button.active.buy{background:#0ecb81;color:#101318}
+.tabs button.active.sell{background:#f6465d;color:white}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:16px}
+input,select{width:100%;padding:12px;background:#10151d;color:#eaecef;border:1px solid #303744;border-radius:6px;outline:none}
+input:focus,select:focus{border-color:#f0b90b}
+label{display:block;color:#929ba8;font-size:12px;margin:0 0 7px}
+.field{margin-bottom:13px}
+.btn{padding:12px 15px;border-radius:6px;font-weight:bold;background:#f0b90b;color:#171717}
+.btn.greenbtn{background:#0ecb81}
+.btn.redbtn{background:#f6465d;color:white}
+.btn.dark{background:#282e38;color:#ddd}
+.btn.full{width:100%}
+.ad{background:#181d25;border:1px solid #2a303a;border-radius:9px;padding:14px;margin-bottom:10px}
+.adtop{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:14px}
+.merchant{display:flex;gap:9px;align-items:center}
+.avatar{width:36px;height:36px;background:#303743;border-radius:50%;display:grid;place-items:center;font-weight:bold;color:#f0b90b}
+.adgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:13px}
+.price{font-size:21px;font-weight:bold}
+.adbottom{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pill{font-size:11px;padding:5px 7px;border-radius:4px;background:#272e38;color:#aab3c0;display:inline-block;margin:3px 3px 0 0}
+.greenpill{background:#103d30;color:#0ecb81}
+.redpill{background:#421f28;color:#f6465d}
+.row{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #292f38}
+.row:last-child{border:0}
+.page{display:none}
+.page.active{display:block}
+.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:#202631;padding:14px;border-radius:8px}
+.stat strong{display:block;font-size:20px;margin-top:8px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#161a21;border-top:1px solid #303744;display:flex;justify-content:space-around;padding:10px 0 calc(10px + env(safe-area-inset-bottom));z-index:5}
+.bottom button{background:none;color:#8b929e;font-size:11px}
+.bottom button.active{color:#f0b90b}
+.bottom span{display:block;font-size:19px;margin-bottom:4px}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:10;align-items:flex-end;justify-content:center}
+.modal.show{display:flex}
+.modalbox{background:#181d25;width:100%;max-width:600px;max-height:90vh;overflow:auto;border-radius:16px 16px 0 0;padding:20px}
+.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.close{background:none;color:white;font-size:24px}
+.chatbox{height:230px;overflow:auto;background:#10151d;padding:12px;border-radius:7px;margin-bottom:12px}
+.message{background:#29313d;border-radius:8px;padding:9px;margin:7px 0;max-width:85%}
+.message.me{margin-left:auto;background:#3a3320}
+.notice{padding:12px;background:#252a33;border-radius:7px;color:#aab3c0;font-size:12px;margin:12px 0}
+.empty{text-align:center;padding:35px 10px;color:#828b98}
+@media(min-width:700px){
+.filters{grid-template-columns:repeat(4,1fr)}
+.adgrid{grid-template-columns:repeat(4,1fr)}
+.statgrid{grid-template-columns:repeat(4,1fr)}
+.bottom{display:none}
+main{padding-bottom:40px}
+}
 </style>
 </head>
 <body>
-<header><div class="logo">COINLY</div><div class="muted">P2P MARKET · DEMO</div></header>
-<nav id="nav">
-<button class="active" data-page="market">Ринок</button>
-<button data-page="orders">Ордери</button>
-<button data-page="chats">Чати</button>
-<button data-page="ads">Оголошення</button>
-<button data-page="card">Карта</button>
-<button data-page="profile">Профіль</button>
-</nav>
-<main id="app"></main>
-<div class="bottom">COINLY DEMO · Усі баланси та операції віртуальні</div>
+<header class="top">
+ <div class="logo">COINLY</div>
+ <div class="topright"><span>● P2P</span><span class="yellow">USDT ▾</span><span onclick="go('profile')">●</span></div>
+</header>
+
+<div class="nav">
+ <button class="active" onclick="go('market',this)">P2P торгівля</button>
+ <button onclick="go('orders',this)">Ордери</button>
+ <button onclick="go('merchant',this)">Мерчант</button>
+ <button onclick="go('profile',this)">Профіль</button>
+</div>
+
+<main>
+<section id="market" class="page active">
+ <h2>P2P-торгівля</h2>
+ <div class="tabs">
+  <button id="buyTab" class="active buy" onclick="setMode('buy')">Купити</button>
+  <button id="sellTab" onclick="setMode('sell')">Продати</button>
+ </div>
+ <div class="filters">
+  <div><label>Фіатна валюта</label><select id="currency"><option>UAH</option></select></div>
+  <div><label>Сума</label><input id="amount" type="number" placeholder="Введіть суму"></div>
+  <div><label>Спосіб оплати</label><select id="payment"><option value="">Усі способи</option><option>Monobank</option><option>PrivatBank</option><option>ПУМБ</option><option>Sense Bank</option></select></div>
+  <div><label>Пошук мерчанта</label><input id="search" placeholder="Ім'я мерчанта"></div>
+ </div>
+ <div style="display:flex;justify-content:space-between;align-items:center;margin:15px 0">
+  <span class="muted">Активні оголошення</span>
+  <button class="btn dark" onclick="renderAds()">↻ Оновити</button>
+ </div>
+ <div id="ads"></div>
+ <div class="notice">COINLY P2P — демонстраційний ринок. Курси та оголошення тестові.</div>
+</section>
+
+<section id="orders" class="page">
+ <h2>Мої ордери</h2>
+ <div class="tabs">
+  <button class="active buy" id="activeOrdersTab" onclick="showOrders('active')">Активні</button>
+  <button id="historyOrdersTab" onclick="showOrders('history')">Історія</button>
+ </div>
+ <div id="ordersList"></div>
+</section>
+
+<section id="merchant" class="page">
+ <h2>Кабінет мерчанта</h2>
+ <div class="panel">
+  <div class="row"><span>Статус</span><strong id="merchantStatus">Звичайний користувач</strong></div>
+  <div class="row"><span>Завершені угоди</span><strong id="tradeCount">0</strong></div>
+  <div class="row"><span>Успішність</span><strong id="successRate">100%</strong></div>
+  <div class="row"><span>Мінімальний баланс</span><strong>1 000 USDT</strong></div>
+  <div class="notice">Умови демонстраційної системи: 10 завершених угод, успішність від 90% та віртуальний баланс від 1 000 USDT.</div>
+  <button class="btn full" onclick="applyMerchant()">Перевірити можливість отримання статусу</button>
+ </div>
+ <div class="panel">
+  <h3>Мої оголошення</h3>
+  <button class="btn full" onclick="openAdForm()">＋ Створити оголошення</button>
+  <div id="myAds" style="margin-top:15px"></div>
+ </div>
+</section>
+
+<section id="profile" class="page">
+ <h2>Мій профіль</h2>
+ <div class="panel">
+  <div class="merchant">
+   <div class="avatar" style="width:52px;height:52px">C</div>
+   <div><strong id="username">COINLY User</strong><div class="muted">ID: <span id="userId">100001</span></div></div>
+  </div>
+  <button class="btn dark" style="margin-top:15px" onclick="changeName()">Змінити ім'я</button>
+ </div>
+ <div class="statgrid">
+  <div class="stat"><span class="muted">Віртуальний баланс</span><strong id="balance">5 000 USDT</strong></div>
+  <div class="stat"><span class="muted">Угоди</span><strong id="profileTrades">0</strong></div>
+  <div class="stat"><span class="muted">Рейтинг</span><strong>5.0 ★</strong></div>
+  <div class="stat"><span class="muted">Відгуки</span><strong id="reviews">0</strong></div>
+ </div>
+ <div class="panel" style="margin-top:15px">
+  <h3>Мій гаманець</h3>
+  <div class="row"><span>USDT</span><strong id="wallet">5 000.00</strong></div>
+  <div class="row"><span>UAH</span><strong id="uahWallet">50 000.00</strong></div>
+  <button class="btn dark full" onclick="resetDemo()">Скинути демонстраційні дані</button>
+ </div>
+</section>
+</main>
+
+<div class="bottom">
+ <button class="active" onclick="go('market')"><span>⇄</span>Ринок</button>
+ <button onclick="go('orders')"><span>▤</span>Ордери</button>
+ <button onclick="go('merchant')"><span>♙</span>Мерчант</button>
+ <button onclick="go('profile')"><span>◉</span>Профіль</button>
+</div>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+ <div class="modalbox">
+  <div class="modalhead"><h3 id="modalTitle">COINLY</h3><button class="close" onclick="closeModal()">×</button></div>
+  <div id="modalContent"></div>
+ </div>
+</div>
+
 <script>
-const KEY='coinly_p2p_32';
-const defaults={
-uah:50000,usdt:1500,locked:0,trades:0,success:100,
-side:'buy',orders:[],ads:[],chats:{},reviews:[],
-card:{number:'•••• •••• •••• 4821',balance:25000,history:[]},
-activeOrder:null
-};
-let s;
-try{s={...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')}}
-catch(e){s={...defaults}}
-let page='market',filterMethod='Усі',searchAmount='',sortMode='best',chatOrder=null;
 const $=id=>document.getElementById(id);
-const money=n=>Number(n||0).toLocaleString('uk-UA',{maximumFractionDigits:2});
-function save(){localStorage.setItem(KEY,JSON.stringify(s))}
-function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function go(p){page=p;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));render()}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
-function bots(){
-return [
-{id:'b1',name:'CryptoFox',rating:'99.8%',trades:1240,online:true,price:41.25,qty:8500,min:500,max:20000,method:'Monobank',side:'sell'},
-{id:'b2',name:'UAH_Master',rating:'98.7%',trades:876,online:true,price:41.38,qty:12000,min:1000,max:30000,method:'PrivatBank',side:'sell'},
-{id:'b3',name:'FastPay',rating:'97.9%',trades:540,online:false,price:41.50,qty:5000,min:300,max:10000,method:'Monobank',side:'sell'},
-{id:'b4',name:'CoinDealer',rating:'99.2%',trades:2100,online:true,price:41.12,qty:16000,min:2000,max:50000,method:'PUMB',side:'sell'},
-{id:'b5',name:'UA_Trader',rating:'96.8%',trades:390,online:true,price:41.65,qty:7000,min:500,max:15000,method:'PrivatBank',side:'sell'},
-{id:'b6',name:'GreenMarket',rating:'99.5%',trades:3200,online:true,price:41.08,qty:22000,min:1000,max:60000,method:'Monobank',side:'sell'}
-].map(x=>({...x,price:+(x.price+(Math.random()-.5)*.12).toFixed(2)}))
+const money=n=>Number(n).toLocaleString('uk-UA',{maximumFractionDigits:2});
+let state=JSON.parse(localStorage.getItem('coinly30')||'null')||{
+ balance:5000,uah:50000,trades:0,success:100,merchant:false,
+ name:'COINLY User',id:'100001',orders:[],myAds:[],reviews:0
+};
+let mode='buy',orderFilter='active',currentOrder=null;
+
+let ads=[
+{id:1,name:'CryptoMax',price:42.10,available:5000,min:500,max:20000,action:'sell',payment:['Monobank','PrivatBank'],rating:99.8,count:1250},
+{id:2,name:'FastTrade',price:42.20,available:3200,min:1000,max:15000,action:'sell',payment:['Monobank','ПУМБ'],rating:99.5,count:820},
+{id:3,name:'UAH Trader',price:42.35,available:8000,min:500,max:30000,action:'sell',payment:['PrivatBank','Sense Bank'],rating:98.9,count:560},
+{id:4,name:'GoldExchange',price:41.90,available:4500,min:500,max:25000,action:'buy',payment:['Monobank','ПУМБ'],rating:99.9,count:1800},
+{id:5,name:'USDT Buyer',price:41.80,available:2500,min:200,max:10000,action:'buy',payment:['PrivatBank'],rating:98.7,count:430},
+{id:6,name:'CoinMaster',price:41.70,available:6000,min:1000,max:20000,action:'buy',payment:['Monobank','Sense Bank'],rating:99.4,count:940}
+];
+
+function save(){localStorage.setItem('coinly30',JSON.stringify(state));updateProfile()}
+function updateProfile(){
+ $('balance').textContent=money(state.balance)+' USDT';
+ $('wallet').textContent=money(state.balance);
+ $('uahWallet').textContent=money(state.uah);
+ $('profileTrades').textContent=state.trades;
+ $('tradeCount').textContent=state.trades;
+ $('successRate').textContent=state.success+'%';
+ $('merchantStatus').textContent=state.merchant?'Мерчант ✓':'Звичайний користувач';
+ $('username').textContent=state.name;
+ $('userId').textContent=state.id;
+ $('reviews').textContent=state.reviews;
+ $('merchantStatus').className=state.merchant?'green':'';
 }
-let botOffers=bots();
-function merchantReady(){return s.trades>=10&&s.success>=90&&s.usdt>=1000}
-function visibleOffers(){
-let list=botOffers.map(x=>({...x,source:'bot'}));
-s.ads.forEach(a=>{
-if(a.status!=='active')return;
-list.push({...a,source:'user',name:a.name||'COINLY Merchant',rating:'100%',trades:s.trades,online:true,
-side:a.side==='sell'?'buy':'sell'});
-});
-return list.filter(o=>o.side===s.side)
-.filter(o=>filterMethod==='Усі'||o.method===filterMethod)
-.filter(o=>!searchAmount||(+searchAmount>=o.min&&+searchAmount<=o.max))
-.sort((a,b)=>sortMode==='price'?(s.side==='buy'?a.price-b.price:b.price-a.price):b.trades-a.trades)
+function go(page,el){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ $(page).classList.add('active');
+ document.querySelectorAll('.nav button,.bottom button').forEach(b=>b.classList.remove('active'));
+ if(el)el.classList.add('active');
+ else{
+  document.querySelectorAll('.nav button,.bottom button').forEach(b=>{
+   if(b.getAttribute('onclick')?.includes("'"+page+"'"))b.classList.add('active');
+  });
+ }
+ if(page==='market')renderAds();
+ if(page==='orders')renderOrders();
+ if(page==='merchant')renderMyAds();
+ updateProfile();
 }
-function market(){
-return `<h2>P2P-ринок</h2>
-<div class="stats">
-<div class="stat"><span class="muted">UAH баланс</span><b>${money(s.uah)} ₴</b></div>
-<div class="stat"><span class="muted">USDT баланс</span><b>${money(s.usdt)}</b></div>
-<div class="stat"><span class="muted">Заблоковано</span><b>${money(s.locked)}</b></div>
-</div>
-<div class="panel">
-<div class="tabs">
-<button class="${s.side==='buy'?'green':'dark'}" onclick="setSide('buy')">Купити USDT</button>
-<button class="${s.side==='sell'?'red':'dark'}" onclick="setSide('sell')">Продати USDT</button>
-</div>
-<div class="row"><b>${s.side==='buy'?'Купівля':'Продаж'} USDT</b><span class="pill">USDT / UAH</span></div>
-<div class="row" style="gap:8px">
-<div style="flex:1"><label>Сума в UAH</label><input id="amountFilter" type="number" placeholder="Введіть суму" value="${esc(searchAmount)}" oninput="searchAmount=this.value;renderOffers()"></div>
-<div style="flex:1"><label>Оплата</label><select id="methodFilter" onchange="filterMethod=this.value;renderOffers()"><option>Усі</option><option>Monobank</option><option>PrivatBank</option><option>PUMB</option></select></div>
-<div style="flex:1"><label>Сортування</label><select onchange="sortMode=this.value;renderOffers()"><option value="best">Рекомендовані</option><option value="price">За курсом</option></select></div>
-</div></div>
-<div id="offers">${offerHTML()}</div>`;
+function setMode(m){
+ mode=m;
+ $('buyTab').className=m==='buy'?'active buy':'';
+ $('sellTab').className=m==='sell'?'active sell':'';
+ renderAds();
 }
-function offerHTML(){
-let list=visibleOffers();
-if(!list.length)return '<div class="panel muted">Немає оголошень за цими параметрами.</div>';
-return list.map(o=>`<div class="offer">
-<div><div class="offerTop"><div class="row"><div class="avatar">${esc(o.name[0])}</div><div><b>${esc(o.name)}</b><div class="muted">${o.rating} · ${o.trades} угод ${o.online?'· 🟢 онлайн':''}</div></div></div></div><div class="muted" style="margin-top:7px">Завершено: ${o.rating}</div></div>
-<div><div class="muted">Ціна за 1 USDT</div><div class="price">${o.price.toFixed(2)} ₴</div></div>
-<div><div class="muted">Доступно</div><b>${money(o.qty)} USDT</b><div class="muted">Ліміт: ${money(o.min)}–${money(o.max)} ₴</div></div>
-<div><div class="muted">Оплата</div><b>${esc(o.method)}</b></div>
-<div class="actions"><button class="${s.side==='buy'?'green':'red'}" onclick="createOrder('${o.id}')">${s.side==='buy'?'Купити':'Продати'}</button></div>
-</div>`).join('')
+function allAds(){return [...ads,...state.myAds]}
+function renderAds(){
+ let list=allAds().filter(a=>a.action===(mode==='buy'?'sell':'buy'));
+ let pay=$('payment').value;
+ let search=$('search').value.toLowerCase();
+ let amount=Number($('amount').value)||0;
+ if(pay)list=list.filter(a=>a.payment.includes(pay));
+ if(search)list=list.filter(a=>a.name.toLowerCase().includes(search));
+ if(amount)list=list.filter(a=>amount>=a.min&&amount<=a.max);
+ list.sort((a,b)=>mode==='buy'?a.price-b.price:b.price-a.price);
+ $('ads').innerHTML=list.length?list.map(a=>`
+ <div class="ad">
+  <div class="adtop">
+   <div class="merchant"><div class="avatar">${a.name[0]}</div>
+    <div><strong>${escapeHTML(a.name)}</strong><div class="muted">★ ${a.rating}% · ${a.count} угод</div></div>
+   </div>
+   <span class="pill ${a.action==='buy'?'greenpill':'redpill'}">${a.action==='buy'?'Купує USDT':'Продає USDT'}</span>
+  </div>
+  <div class="adgrid">
+   <div><div class="muted">Ціна за USDT</div><div class="price">${money(a.price)} <small>UAH</small></div></div>
+   <div><div class="muted">Доступно</div><strong>${money(a.available)} USDT</strong></div>
+   <div><div class="muted">Ліміт угоди</div><strong>${money(a.min)} – ${money(a.max)} UAH</strong></div>
+   <div><div class="muted">Оплата</div>${a.payment.map(p=>`<span class="pill">${escapeHTML(p)}</span>`).join('')}</div>
+  </div>
+  <div class="adbottom">
+   <span class="muted">${a.action==='sell'?'Продаж':'Купівля'} USDT</span>
+   <button class="btn ${mode==='buy'?'greenbtn':'redbtn'}" onclick="startOrder(${a.id})">${mode==='buy'?'Купити':'Продати'}</button>
+  </div>
+ </div>`).join(''):'<div class="empty">Оголошень не знайдено</div>';
 }
-function renderOffers(){let el=$('offers');if(el)el.innerHTML=offerHTML()}
-function setSide(x){s.side=x;render()}
-function createOrder(id){
-let o=visibleOffers().find(x=>x.id===id);if(!o)return;
-let amount=Number(prompt('Введіть суму в UAH:',o.min));if(!amount||amount<o.min||amount>o.max)return alert('Сума не відповідає лімітам.');
-let qty=amount/o.price;if(qty>o.qty)return alert('Недостатньо USDT в оголошенні.');
-if(s.side==='buy'&&amount>s.uah)return alert('Недостатньо UAH.');
-if(s.side==='sell'&&qty>s.usdt)return alert('Недостатньо USDT.');
-let order={id:'C'+Date.now(),name:o.name,price:o.price,amount,qty:+qty.toFixed(4),method:o.method,side:s.side,status:'Очікує оплати',created:Date.now(),paid:false,source:o.source,messages:[]};
-if(s.side==='sell'){s.usdt-=qty;s.locked+=qty}
-s.orders.unshift(order);s.chats[order.id]=[];
-save();go('orders');
+['payment','amount','search'].forEach(id=>$(id).addEventListener(id==='payment'?'change':'input',renderAds));
+function openModal(title,html){
+ $('modalTitle').textContent=title;
+ $('modalContent').innerHTML=html;
+ $('modal').classList.add('show');
 }
-function orders(){
-return `<h2>Мої ордери</h2>${s.orders.length?s.orders.map(o=>`<div class="panel">
-<div class="row"><b>${o.side==='buy'?'Купівля':'Продаж'} USDT · ${o.id}</b><span class="pill">${esc(o.status)}</span></div>
-<div class="stats"><div class="stat"><span class="muted">Курс</span><b>${o.price} ₴</b></div><div class="stat"><span class="muted">Сума</span><b>${money(o.amount)} ₴</b></div><div class="stat"><span class="muted">Кількість</span><b>${money(o.qty)} USDT</b></div></div>
-<div class="muted">Контрагент: ${esc(o.name)} · ${esc(o.method)}</div>
-<div class="orderStatus" id="timer-${o.id}">${timerText(o)}</div>
-<div class="actions"><button class="dark" onclick="openOrderChat('${o.id}')">Чат</button><button onclick="orderAction('${o.id}')">${orderButton(o)}</button><button class="dark" onclick="cancelOrder('${o.id}')">Скасувати</button></div>
-</div>`).join(''):'<div class="panel muted">Поки що ордерів немає.</div>'}`;
+function closeModal(){$('modal').classList.remove('show')}
+function startOrder(id){
+ let a=allAds().find(x=>x.id===id);
+ if(!a)return;
+ let isBuy=mode==='buy';
+ openModal(isBuy?'Купити USDT':'Продати USDT',`
+ <div class="notice">Мерчант: ${escapeHTML(a.name)} · Курс: ${a.price} UAH</div>
+ <div class="field"><label>Сума в UAH</label><input id="orderAmount" type="number" placeholder="${a.min} – ${a.max}" oninput="calcOrder(${a.price})"></div>
+ <div class="row"><span>Отримаєте / віддасте</span><strong id="orderResult">0 USDT</strong></div>
+ <div class="row"><span>Спосіб оплати</span><strong>${escapeHTML(a.payment[0])}</strong></div>
+ <div class="notice">Це тестова угода. Реальні платежі не здійснюються.</div>
+ <button class="btn full" onclick="createOrder(${a.id},${isBuy})">Створити ордер</button>`);
 }
-function timerText(o){let left=Math.max(0,900-Math.floor((Date.now()-o.created)/1000));return `⏱ ${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')} · Час на оплату`}
-function orderButton(o){if(o.status==='Очікує оплати')return o.side==='buy'?'Я оплатив':'Покупець оплатив';if(o.status==='Оплачено')return o.side==='buy'?'Підтвердити отримання':'Підтвердити оплату';return 'Деталі'}
-function orderAction(id){
-let o=s.orders.find(x=>x.id===id);if(!o)return;
-if(o.status==='Очікує оплати'){
-if(o.side==='buy'){
-if(s.uah<o.amount)return alert('Недостатньо UAH.');
-s.uah-=o.amount;o.status='Оплачено';o.paid=true;
-}else{o.status='Оплачено';o.paid=true}
-}else if(o.status==='Оплачено'){
-if(o.side==='buy'){s.usdt+=o.qty}
-else{s.locked-=o.qty;s.uah+=o.amount;s.card.balance+=o.amount;s.card.history.unshift({type:'Надходження від продажу USDT',amount:o.amount,date:Date.now()})}
-o.status='Завершено';s.trades++;s.success=100;
-}else return;
-save();render();
+function calcOrder(price){
+ let n=Number($('orderAmount').value)||0;
+ $('orderResult').textContent=money(n/price)+' USDT';
+}
+function createOrder(id,isBuy){
+ let a=allAds().find(x=>x.id===id);
+ let amount=Number($('orderAmount').value);
+ if(!amount||amount<a.min||amount>a.max){alert('Сума не відповідає лімітам оголошення');return}
+ let qty=amount/a.price;
+ if(isBuy&&state.uah<amount){alert('Недостатньо віртуальних UAH');return}
+ if(!isBuy&&state.balance<qty){alert('Недостатньо віртуальних USDT');return}
+ let order={
+ id:Date.now(),merchant:a.name,price:a.price,amount,qty,
+ type:isBuy?'buy':'sell',payment:a.payment[0],
+ status:'Очікує оплати',created:Date.now(),messages:[
+ {text:'Ордер створено. Це демонстраційний чат.',me:false}
+ ]
+ };
+ if(isBuy)state.uah-=amount;else state.balance-=qty;
+ state.orders.unshift(order);
+ save();closeModal();go('orders');
+}
+function showOrders(f){
+ orderFilter=f;
+ $('activeOrdersTab').className=f==='active'?'active buy':'';
+ $('historyOrdersTab').className=f==='history'?'active buy':'';
+ renderOrders();
+}
+function renderOrders(){
+ let list=state.orders.filter(o=>orderFilter==='active'?o.status!=='Завершено'&&o.status!=='Скасовано':o.status==='Завершено'||o.status==='Скасовано');
+ $('ordersList').innerHTML=list.length?list.map(o=>`
+ <div class="ad">
+  <div class="row"><strong>${o.type==='buy'?'Купівля':'Продаж'} USDT</strong><span class="pill">${o.status}</span></div>
+  <div class="row"><span class="muted">Ордер №${o.id}</span><strong>${money(o.qty)} USDT</strong></div>
+  <div class="row"><span class="muted">Мерчант</span><strong>${escapeHTML(o.merchant)}</strong></div>
+  <div class="row"><span class="muted">Сума</span><strong>${money(o.amount)} UAH</strong></div>
+  <button class="btn full" onclick="openOrder(${o.id})">Відкрити ордер</button>
+ </div>`).join(''):'<div class="empty">Ордерів поки немає</div>';
+}
+function openOrder(id){
+ currentOrder=state.orders.find(o=>o.id===id);
+ if(!currentOrder)return;
+ let o=currentOrder;
+ let left=Math.max(0,900000-(Date.now()-o.created));
+ let mins=Math.floor(left/60000),secs=Math.floor(left/1000)%60;
+ openModal('Ордер №'+o.id,`
+ <div class="stat"><span class="muted">Статус</span><strong>${o.status}</strong></div>
+ <div class="row"><span>Сума</span><strong>${money(o.amount)} UAH</strong></div>
+ <div class="row"><span>Кількість</span><strong>${money(o.qty)} USDT</strong></div>
+ <div class="row"><span>Ціна</span><strong>${o.price} UAH</strong></div>
+ <div class="row"><span>Спосіб оплати</span><strong>${escapeHTML(o.payment)}</strong></div>
+ <div class="notice">Таймер демонстраційного ордера: ${mins}:${String(secs).padStart(2,'0')}</div>
+ <h3>Чат із мерчантом</h3>
+ <div class="chatbox" id="chatbox">${o.messages.map(m=>`<div class="message ${m.me?'me':''}">${escapeHTML(m.text)}</div>`).join('')}</div>
+ <div style="display:flex;gap:7px"><input id="chatInput" placeholder="Ваше повідомлення"><button class="btn" onclick="sendMessage()">➤</button></div>
+ <div class="notice">Усі повідомлення та підтвердження тут тестові.</div>
+ ${o.status==='Очікує оплати'?`<button class="btn greenbtn full" style="margin-bottom:8px" onclick="markPaid(${o.id})">Я оплатив (тест)</button>`:''}
+ ${o.status==='Оплату позначено'?`<button class="btn greenbtn full" style="margin-bottom:8px" onclick="completeOrder(${o.id})">Підтвердити угоду (тест)</button>`:''}
+ ${o.status!=='Завершено'&&o.status!=='Скасовано'?`<button class="btn dark full" onclick="cancelOrder(${o.id})">Скасувати ордер</button>`:''}
+ `);
+}
+function sendMessage(){
+ let input=$('chatInput'),txt=input.value.trim();
+ if(!txt||!currentOrder)return;
+ currentOrder.messages.push({text:txt,me:true});
+ save();openOrder(currentOrder.id);
+}
+function markPaid(id){
+ let o=state.orders.find(x=>x.id===id);
+ if(!o)return;
+ o.status='Оплату позначено';
+ save();openOrder(id);
+}
+function completeOrder(id){
+ let o=state.orders.find(x=>x.id===id);
+ if(!o)return;
+ if(o.type==='buy')state.balance+=o.qty;
+ else state.uah+=o.amount;
+ o.status='Завершено';
+ state.trades++;state.reviews++;
+ save();closeModal();renderOrders();alert('Демонстраційну угоду завершено!');
 }
 function cancelOrder(id){
-let o=s.orders.find(x=>x.id===id);if(!o||o.status==='Завершено')return;
-if(o.side==='sell'&&o.status!=='Завершено'){s.usdt+=o.qty;s.locked=Math.max(0,s.locked-o.qty)}
-if(o.side==='buy'&&o.status==='Оплачено'){s.uah+=o.amount}
-o.status='Скасовано';save();render();
+ let o=state.orders.find(x=>x.id===id);
+ if(!o)return;
+ if(o.type==='buy')state.uah+=o.amount;
+ else state.balance+=o.qty;
+ o.status='Скасовано';
+ save();closeModal();renderOrders();
 }
-function openOrderChat(id){chatOrder=id;go('chats')}
-function chats(){
-let ids=Object.keys(s.chats);
-return `<h2>Чати</h2>${ids.length?ids.map(id=>{let o=s.orders.find(x=>x.id===id);return o?`<div class="panel row"><div><b>${esc(o.name)}</b><div class="muted">Ордер ${id}</div></div><button class="dark" onclick="chatOrder='${id}';render()">Відкрити</button></div>`:''}).join(''):'<div class="panel muted">Чатів поки немає. Вони зʼявляться після створення ордера.</div>'}
-${chatOrder?chatHTML(chatOrder):''}`;
+function applyMerchant(){
+ if(state.trades>=10&&state.success>=90&&state.balance>=1000){
+ state.merchant=true;save();alert('Вітаємо! Ви отримали демонстраційний статус мерчанта.');
+ }else{
+ alert('Поки що недостатньо умов. Потрібно 10 завершених угод, успішність від 90% та 1000 USDT.');
+ }
 }
-function chatHTML(id){
-let msgs=s.chats[id]||[];
-return `<div class="panel"><h3>Чат ордера ${id}</h3><div style="max-height:280px;overflow:auto">${msgs.map(m=>`<div class="chatline ${m.mine?'mine':''}">${esc(m.text)}<div class="muted">${new Date(m.date).toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'})}</div></div>`).join('')}</div><input id="chatInput" placeholder="Напишіть повідомлення..." onkeydown="if(event.key==='Enter')sendMessage('${id}')"><button onclick="sendMessage('${id}')">Надіслати</button></div>`;
-}
-function sendMessage(id){
-let input=$('chatInput'),v=input?.value.trim();if(!v)return;
-(s.chats[id]??=[]).push({text:v,mine:true,date:Date.now()});save();render();
-}
-function ads(){
-return `<h2>Мої оголошення</h2>
-<div class="panel"><div class="row"><b>Статус мерчанта</b><span class="pill">${merchantReady()?'Доступ відкрито':'Ще не доступно'}</span></div>
-<p class="muted">Для отримання статусу потрібно одночасно: 10 завершених угод, успішність не менше 90% та баланс від 1000 USDT.</p>
-<div class="stats"><div class="stat"><span class="muted">Угоди</span><b>${s.trades}/10</b></div><div class="stat"><span class="muted">Успішність</span><b>${s.success}%</b></div><div class="stat"><span class="muted">USDT</span><b>${money(s.usdt)}</b></div></div>
-${merchantReady()?'<button onclick="showAdForm()">Створити оголошення</button>':'<button disabled>Створити оголошення</button>'}</div>
-<div id="adForm"></div>
-${s.ads.map(a=>`<div class="panel"><div class="row"><b>${a.side==='sell'?'Продаю USDT':'Купую USDT'} · ${a.price} ₴</b><span class="pill">${a.status}</span></div><p class="muted">${money(a.qty)} USDT · ${a.method} · ${money(a.min)}–${money(a.max)} UAH</p><div class="actions"><button class="dark" onclick="toggleAd('${a.id}')">${a.status==='active'?'Призупинити':'Увімкнути'}</button><button class="red" onclick="deleteAd('${a.id}')">Видалити</button></div></div>`).join('')}`;
-}
-function showAdForm(){
-if(!merchantReady())return;
-$('adForm').innerHTML=`<div class="panel"><h3>Нове оголошення</h3>
-<label>Що робите?</label><select id="adSide"><option value="sell">Продаю USDT</option><option value="buy">Купую USDT</option></select>
-<label>Курс UAH за USDT</label><input id="adPrice" type="number" value="41.30" step=".01">
-<label>Кількість USDT</label><input id="adQty" type="number" value="100">
-<label>Мінімальна сума UAH</label><input id="adMin" type="number" value="500">
-<label>Максимальна сума UAH</label><input id="adMax" type="number" value="5000">
-<label>Спосіб оплати</label><select id="adMethod"><option>Monobank</option><option>PrivatBank</option><option>PUMB</option></select>
-<button onclick="createAd()">Опублікувати</button></div>`;
+function openAdForm(){
+ if(!state.merchant){alert('Спочатку отримайте статус мерчанта.');return}
+ openModal('Створити оголошення',`
+ <div class="field"><label>Тип оголошення</label><select id="adAction"><option value="sell">Продаю USDT</option><option value="buy">Купую USDT</option></select></div>
+ <div class="field"><label>Ціна за 1 USDT (UAH)</label><input id="adPrice" type="number" step=".01" placeholder="42.00"></div>
+ <div class="field"><label>Кількість USDT</label><input id="adAvailable" type="number" placeholder="1000"></div>
+ <div class="field"><label>Мінімальна сума UAH</label><input id="adMin" type="number" placeholder="500"></div>
+ <div class="field"><label>Максимальна сума UAH</label><input id="adMax" type="number" placeholder="10000"></div>
+ <div class="field"><label>Спосіб оплати</label><select id="adPayment"><option>Monobank</option><option>PrivatBank</option><option>ПУМБ</option><option>Sense Bank</option></select></div>
+ <button class="btn full" onclick="createAd()">Опублікувати оголошення</button>`);
 }
 function createAd(){
-let side=$('adSide').value,price=+$('adPrice').value,qty=+$('adQty').value,min=+$('adMin').value,max=+$('adMax').value,method=$('adMethod').value;
-if(!price||!qty||!min||!max||min>max)return alert('Перевірте дані оголошення.');
-if(side==='sell'&&qty>s.usdt)return alert('Недостатньо USDT для оголошення.');
-s.ads.unshift({id:'A'+Date.now(),side,price,qty,min,max,method,status:'active',name:'Мій COINLY'});
-save();render();
+ let action=$('adAction').value,price=Number($('adPrice').value),available=Number($('adAvailable').value),min=Number($('adMin').value),max=Number($('adMax').value);
+ if(!price||!available||!min||!max||price<=0||min>max||available<=0){alert('Перевірте правильність усіх полів');return}
+ if(action==='sell'&&available>state.balance){alert('Недостатньо віртуальних USDT для оголошення');return}
+ state.myAds.push({id:Date.now(),name:state.name,price,available,min,max,action,payment:[$('adPayment').value],rating:100,count:state.trades});
+ save();closeModal();renderMyAds();alert('Оголошення опубліковано!');
 }
-function toggleAd(id){let a=s.ads.find(x=>x.id===id);if(a){a.status=a.status==='active'?'paused':'active';save();render()}}
-function deleteAd(id){s.ads=s.ads.filter(x=>x.id!==id);save();render()}
-function card(){
-return `<h2>COINLY Pay</h2><div class="panel"><div class="muted">Віртуальна картка · DEMO</div><h2 style="letter-spacing:2px;margin:25px 0">${s.card.number}</h2><div class="row"><span>COINLY</span><span>VIRTUAL</span></div></div>
-<div class="stats"><div class="stat"><span class="muted">Баланс картки</span><b>${money(s.card.balance)} ₴</b></div><div class="stat"><span class="muted">Баланс P2P</span><b>${money(s.uah)} ₴</b></div></div>
-<div class="panel"><h3>Переказ між балансами</h3><label>Напрямок</label><select id="transferWay"><option value="toCard">P2P → Картка</option><option value="toP2p">Картка → P2P</option></select><label>Сума UAH</label><input id="transferAmount" type="number" placeholder="0.00"><button onclick="transfer()">Переказати</button></div>
-<div class="panel"><h3>Історія картки</h3>${s.card.history.length?s.card.history.map(x=>`<div class="row" style="padding:10px 0;border-bottom:1px solid #292d35"><span>${esc(x.type)}<div class="muted">${new Date(x.date).toLocaleString('uk-UA')}</div></span><b>${money(x.amount)} ₴</b></div>`).join(''):'<div class="muted">Операцій ще немає.</div>'}</div>`;
+function renderMyAds(){
+ $('myAds').innerHTML=state.myAds.length?state.myAds.map(a=>`
+ <div class="row"><div><strong>${a.action==='sell'?'🔴 Продаю':'🟢 Купую'} USDT</strong><div class="muted">${a.price} UAH · ${a.available} USDT</div></div>
+ <button class="btn dark" onclick="deleteAd(${a.id})">Видалити</button></div>`).join(''):'<div class="empty">У вас ще немає оголошень</div>';
 }
-function transfer(){
-let n=+$('transferAmount').value,way=$('transferWay').value;if(!n||n<=0)return;
-if(way==='toCard'){if(n>s.uah)return alert('Недостатньо UAH на P2P балансі.');s.uah-=n;s.card.balance+=n}
-else{if(n>s.card.balance)return alert('Недостатньо коштів на картці.');s.card.balance-=n;s.uah+=n}
-s.card.history.unshift({type:way==='toCard'?'Переказ на картку':'Переказ на P2P',amount:n,date:Date.now()});save();render();
+function deleteAd(id){
+ state.myAds=state.myAds.filter(a=>a.id!==id);save();renderMyAds();
 }
-function profile(){
-return `<h2>Профіль</h2><div class="panel row"><div class="row"><div class="avatar" style="width:55px;height:55px">U</div><div><b>COINLY User</b><div class="muted">Користувач P2P</div></div></div><span class="pill">${merchantReady()?'MERCHANT':'USER'}</span></div>
-<div class="stats"><div class="stat"><span class="muted">Завершено угод</span><b>${s.trades}</b></div><div class="stat"><span class="muted">Успішність</span><b>${s.success}%</b></div><div class="stat"><span class="muted">Рейтинг</span><b>⭐ 5.0</b></div></div>
-<div class="panel"><h3>Мої активи</h3><p>UAH: <b>${money(s.uah)} ₴</b></p><p>USDT: <b>${money(s.usdt)}</b></p><p>Заблоковано: <b>${money(s.locked)} USDT</b></p></div>
-<div class="panel"><h3>Історія угод</h3>${s.orders.length?s.orders.map(o=>`<div class="row" style="padding:9px 0;border-bottom:1px solid #292d35"><span>${o.side==='buy'?'Купівля':'Продаж'} · ${o.id}<div class="muted">${o.status}</div></span><b>${money(o.qty)} USDT</b></div>`).join(''):'<span class="muted">Угод ще немає.</span>'}</div>
-<div class="panel"><button class="dark" onclick="if(confirm('Скинути всі демо-дані COINLY?')){localStorage.removeItem(KEY);location.reload()}">Скинути демо-дані</button></div>`;
+function changeName(){
+ let n=prompt('Введіть нове ім’я профілю',state.name);
+ if(n&&n.trim()){state.name=n.trim().slice(0,30);save()}
 }
-function render(){
-let app=$('app');
-app.innerHTML=page==='market'?market():page==='orders'?orders():page==='chats'?chats():page==='ads'?ads():page==='card'?card():profile();
-if(page==='market'){$('methodFilter').value=filterMethod}
+function resetDemo(){
+ if(!confirm('Скинути всі дані COINLY?'))return;
+ localStorage.removeItem('coinly30');location.reload();
 }
-render();
-setInterval(()=>{
-if(page==='orders')s.orders.filter(o=>o.status==='Очікує оплати').forEach(o=>{let el=$('timer-'+o.id);if(el)el.textContent=timerText(o)})
-},1000);
-setInterval(()=>{botOffers=bots();if(page==='market')renderOffers()},25000);
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+updateProfile();renderAds();
 </script>
 </body>
 </html>
