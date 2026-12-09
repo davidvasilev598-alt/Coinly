@@ -49,7 +49,7 @@ nav button.active{color:#1769e0;font-weight:bold}
 .action{background:#1769e0;color:white;border:0;border-radius:12px;padding:13px 20px;font-weight:bold;width:100%;margin-top:20px}
 .modal{display:none;position:fixed;inset:0;background:#101b2b88;z-index:5;align-items:center;justify-content:center;padding:20px}
 .modal.show{display:flex}
-.modal-box{background:white;border-radius:22px;padding:22px;width:100%;max-width:400px}
+.modal-box{background:white;border-radius:22px;padding:22px;width:100%;max-width:400px;max-height:85vh;overflow-y:auto}
 .modal-box h2{margin-top:0}
 input{width:100%;padding:14px;border:1px solid #dce3ef;border-radius:11px;margin:8px 0 16px;font-size:15px}
 label{font-size:13px;font-weight:bold}
@@ -59,14 +59,23 @@ label{font-size:13px;font-weight:bold}
 .market-head{display:flex;justify-content:space-between;align-items:center;margin-top:20px}
 .market-head h3{margin:0}
 .market-list{background:white;border-radius:18px;padding:5px 15px;margin-top:14px}
-.market-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 0;border-bottom:1px solid #edf0f5;animation:appear .25s ease}
+.market-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 0;border-bottom:1px solid #edf0f5}
 .market-row:last-child{border:0}
 .market-info{min-width:0}
 .market-right{text-align:right}
 .market-price{font-weight:bold;font-size:14px}
 .market-change{font-size:12px;margin-top:5px}
-@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 .empty{text-align:center;padding:28px;color:#8995a8;font-size:14px}
+.star{border:0;background:#f0f4fa;color:#8b96a8;border-radius:10px;padding:9px;font-size:19px}
+.star.selected{color:#f0ad22;background:#fff6dc}
+.market-main{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+.market-click{border:0;background:none;text-align:left;padding:0;min-width:0;flex:1;color:inherit}
+.detail-top{text-align:center;padding:15px}
+.detail-icon{width:70px;height:70px;border-radius:50%;display:grid;place-items:center;font-size:34px;margin:0 auto 12px}
+.detail-price{font-size:30px;font-weight:bold;margin:12px 0}
+.detail-box{background:#f4f7fc;border-radius:15px;padding:16px;margin-top:14px}
+.calc-result{font-size:23px;font-weight:bold;color:#1769e0;margin-top:8px;overflow-wrap:anywhere}
+.back{border:0;background:#edf2fa;color:#1769e0;padding:10px 15px;border-radius:10px;font-weight:bold}
 </style>
 </head>
 <body>
@@ -82,7 +91,6 @@ label{font-size:13px;font-weight:bold}
 <div class="balance">$19,837.68</div>
 <div>▲ +5.24% за останні 24 години</div>
 </div>
-
 <div class="chart">
 <strong>Графік криптовалют</strong>
 <div class="sub">Демонстраційні дані · Не реальні котирування</div>
@@ -102,7 +110,6 @@ label{font-size:13px;font-weight:bold}
 <strong id="chartChange" style="color:#16a36a">+5.24%</strong>
 </div>
 </div>
-
 <h3>Мої активи</h3>
 <div class="assets">
 <div class="asset"><div class="coin"><div class="icon btc">₿</div><div><div class="name">Bitcoin</div><div class="sub">BTC · 0.15 BTC</div></div></div><div class="price">$14,250.00</div></div>
@@ -132,6 +139,8 @@ label{font-size:13px;font-weight:bold}
 <span class="sub" id="coinCount">6 активів</span>
 </div>
 <div class="market-list" id="marketList"></div>
+<div class="market-head"><h3>⭐ Обране</h3></div>
+<div class="market-list" id="favoritesList"></div>
 <p class="sub" style="text-align:center;margin-top:18px">Усі ціни та зміни вигадані для DEMO MODE.</p>
 </section>
 
@@ -159,7 +168,7 @@ label{font-size:13px;font-weight:bold}
 <div class="setting-row"><span>👤 Ім'я користувача</span><span class="tag" id="settingName">COINLY User</span></div>
 <div class="setting-row"><span>🌐 Мова</span><span class="tag">Українська</span></div>
 <div class="setting-row"><span>🔒 Безпека</span><span class="tag">DEMO</span></div>
-<div class="setting-row"><span>💙 Версія</span><span class="tag">1.4.0</span></div>
+<div class="setting-row"><span>💙 Версія</span><span class="tag">1.5.0</span></div>
 </div>
 <p class="sub" style="text-align:center;margin-top:22px">COINLY · Demo Wallet</p>
 </section>
@@ -176,6 +185,32 @@ label{font-size:13px;font-weight:bold}
 <input id="photoInput" type="file" accept="image/*">
 <button class="action" onclick="saveProfile()">Зберегти зміни</button>
 <button class="secondary" onclick="closeEditor()">Скасувати</button>
+</div>
+</div>
+
+<div class="modal" id="coinModal">
+<div class="modal-box">
+<button class="back" onclick="closeCoin()">← Назад до ринку</button>
+<div class="detail-top">
+<div class="detail-icon" id="detailIcon"></div>
+<h2 id="detailName">Bitcoin</h2>
+<div class="sub" id="detailSymbol">BTC</div>
+<div class="detail-price" id="detailPrice">$95,000.00</div>
+<strong id="detailChange" class="positive">+2.45%</strong>
+</div>
+<div class="detail-box">
+<strong>🧮 Калькулятор</strong>
+<p class="sub">Введи суму в доларах США</p>
+<label>Сума USD</label>
+<input id="usdInput" type="number" min="0" step="any" value="100" oninput="calculateCoin()">
+<div class="sub">Орієнтовна кількість монет:</div>
+<div class="calc-result" id="calcResult">0.00105263 BTC</div>
+</div>
+<div class="detail-box">
+<div class="sub">Ціна та калькулятор використовують лише вигадані демонстраційні дані.</div>
+</div>
+<button class="action" id="detailFavorite" onclick="toggleDetailFavorite()">☆ Додати в обране</button>
+<button class="secondary" onclick="closeCoin()">Закрити</button>
 </div>
 </div>
 
@@ -196,6 +231,9 @@ const coins=[
 {symbol:'DOGE',name:'Dogecoin',icon:'Ð',className:'doge',price:0.32,change:-1.24}
 ];
 
+let favorites=JSON.parse(localStorage.getItem('coinly_favorites')||'[]');
+let selectedDetail=null;
+
 function money(n){
 return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 }
@@ -207,22 +245,90 @@ document.getElementById('coinCount').textContent=filtered.length+' активі�
 const list=document.getElementById('marketList');
 if(!filtered.length){
 list.innerHTML='<div class="empty">Монету не знайдено 😕</div>';
-return;
+}else{
+list.innerHTML=filtered.map(c=>marketRow(c)).join('');
 }
-list.innerHTML=filtered.map(c=>`
-<div class="market-row">
+const favoriteCoins=coins.filter(c=>favorites.includes(c.symbol));
+document.getElementById('favoritesList').innerHTML=favoriteCoins.length?
+favoriteCoins.map(c=>marketRow(c)).join(''):
+'<div class="empty">Тут поки немає монет. Натисни ☆ біля монети.</div>';
+}
+
+function marketRow(c){
+return `<div class="market-row">
+<div class="market-main">
+<button class="market-click" onclick="openCoin('${c.symbol}')">
 <div class="coin">
 <div class="icon ${c.className}">${c.icon}</div>
 <div class="market-info">
 <div class="name">${c.name}</div>
-<div class="sub">${c.symbol}</div>
+<div class="sub">${c.symbol} · Детальніше</div>
 </div>
+</div>
+</button>
 </div>
 <div class="market-right">
 <div class="market-price">${money(c.price)}</div>
 <div class="market-change ${c.change>=0?'positive':'negative'}">${c.change>=0?'+':''}${c.change.toFixed(2)}%</div>
 </div>
-</div>`).join('');
+<button class="star ${favorites.includes(c.symbol)?'selected':''}" onclick="toggleFavorite('${c.symbol}')">${favorites.includes(c.symbol)?'★':'☆'}</button>
+</div>`;
+}
+
+function toggleFavorite(symbol){
+if(favorites.includes(symbol)){
+favorites=favorites.filter(x=>x!==symbol);
+}else{
+favorites.push(symbol);
+}
+localStorage.setItem('coinly_favorites',JSON.stringify(favorites));
+renderMarkets();
+if(selectedDetail)updateDetailFavorite();
+}
+
+function openCoin(symbol){
+selectedDetail=coins.find(c=>c.symbol===symbol);
+if(!selectedDetail)return;
+document.getElementById('detailIcon').className='detail-icon icon '+selectedDetail.className;
+document.getElementById('detailIcon').textContent=selectedDetail.icon;
+document.getElementById('detailName').textContent=selectedDetail.name;
+document.getElementById('detailSymbol').textContent=selectedDetail.symbol;
+document.getElementById('detailPrice').textContent=money(selectedDetail.price);
+const change=document.getElementById('detailChange');
+change.textContent=(selectedDetail.change>=0?'+':'')+selectedDetail.change.toFixed(2)+'%';
+change.className=selectedDetail.change>=0?'positive':'negative';
+document.getElementById('usdInput').value='100';
+calculateCoin();
+updateDetailFavorite();
+document.getElementById('coinModal').classList.add('show');
+}
+
+function closeCoin(){
+document.getElementById('coinModal').classList.remove('show');
+selectedDetail=null;
+}
+
+function calculateCoin(){
+if(!selectedDetail)return;
+const amount=parseFloat(document.getElementById('usdInput').value);
+const result=document.getElementById('calcResult');
+if(!Number.isFinite(amount)||amount<0){
+result.textContent='Введи коректну суму';
+return;
+}
+const quantity=amount/selectedDetail.price;
+result.textContent=quantity.toLocaleString('en-US',{maximumFractionDigits:8})+' '+selectedDetail.symbol;
+}
+
+function updateDetailFavorite(){
+if(!selectedDetail)return;
+const button=document.getElementById('detailFavorite');
+const saved=favorites.includes(selectedDetail.symbol);
+button.textContent=saved?'★ Видалити з обраного':'☆ Додати в обране';
+}
+
+function toggleDetailFavorite(){
+if(selectedDetail)toggleFavorite(selectedDetail.symbol);
 }
 
 function animatePrices(){
@@ -231,8 +337,10 @@ const movement=(Math.random()-0.48)*0.12;
 c.price=c.price*(1+movement/100);
 c.change+=movement/8;
 });
-if(document.getElementById('markets').classList.contains('active')){
-renderMarkets();
+if(document.getElementById('markets').classList.contains('active'))renderMarkets();
+if(selectedDetail&&document.getElementById('coinModal').classList.contains('show')){
+document.getElementById('detailPrice').textContent=money(selectedDetail.price);
+calculateCoin();
 }
 }
 setInterval(animatePrices,4000);
@@ -329,4 +437,3 @@ drawChart();
 </script>
 </body>
 </html>
-
